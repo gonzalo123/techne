@@ -20,6 +20,11 @@ def test_manifest(slug):
     entry = json.loads((folder / "exercise.json").read_text())
     jsonschema.validate(entry, json.loads((ROOT / "schema.json").read_text()))
     assert slug == entry["id"]
+    if "illustration" in entry:
+        assert (folder / entry["illustration"]).is_file()
+    tests = (folder / entry["tests"]).read_text()
+    public, _, private = tests.partition("def design_")
+    assert "def test_" in public and "def test_" not in private
     for field in [entry["statement"], entry["solution"]["explanation"]]:
         for language in ("es", "en"):
             assert (folder / field[language]).read_text().strip()
@@ -80,3 +85,17 @@ def test_translations_match():
     ]
     assert es.keys() == en.keys()
     assert all(es.values()) and all(en.values())
+
+
+def test_room_must_accept_an_unknown_subscriber_even_without_type_checks():
+    folder = ROOT / "ocp-katayuno"
+    entry = json.loads((folder / "exercise.json").read_text())
+    result = evaluate(
+        (folder / "cheating.py").read_text(),
+        (folder / "tests.py").read_text(),
+        entry["rules"],
+    )
+    assert result["functional"]["passed"]
+    assert not result["design"]["findings"]
+    failed = {c["id"] for c in result["design"]["checks"] if not c["passed"]}
+    assert "design_new_observer" in failed

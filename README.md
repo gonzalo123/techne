@@ -66,7 +66,15 @@ Las sugerencias se calculan localmente con las palabras clave, las funciones int
 
 El borrador se guarda en el navegador. Exporta una copia antes de cambiar de equipo, importar otra sesión o empezar de nuevo. Los JSON incluyen código y notas. Solo se importa una sesión de la misma kata y versión, de hasta 3 MB. La importación no ejecuta el código. Revisa los archivos antes de ejecutarlos. Una sesión muy larga puede agotar la cuota de almacenamiento local.
 
-### Logros de la sesión
+## Practicar con Mars Rover
+
+Abre **Katas → Mars Rover** o [entra directamente en local](http://127.0.0.1:8273/?kata=mars-rover). La sesión de cada kata tiene sus propios archivos, historial y logros.
+
+El primer test ya está escrito en `test_rover.py`. Ejecútalo y explica por qué falla. Después de cada verde, añade una prueba para el siguiente requisito. Si os atascáis, **Ver una pista** incluye un test de ejemplo a partir del segundo paso. Podéis copiarlo debajo de los anteriores.
+
+Los cinco pasos permiten comparar formas de interpretar órdenes. Al terminar, revisad el historial. ¿Cuánto costó añadir una orden? ¿Qué simplificaría el patrón Command en este caso y qué coste tendría introducirlo?
+
+## Logros de la sesión
 
 Abre el trofeo del enunciado o pulsa **Logros** durante una retrospectiva. **Ver cambio** compara las dos versiones que dieron lugar al logro y propone una pregunta para debatir. El borrador solo cambia si eliges **Recuperar versión**.
 
@@ -82,13 +90,13 @@ Cada logro se calcula a partir del historial local y se conserva al exportar e i
 
 ### Qué significa un rojo
 
-`core/kata.py` carga un módulo con tu código y ejecuta las funciones síncronas `test_*` sin argumentos con `assert` de Python. Este pequeño ejecutor no incluye fixtures ni plugins de pytest. La kata fija la función pública `add(numbers)`. El diseño interno queda a tu criterio.
+`core/kata.py` carga un módulo con tu código y ejecuta las funciones síncronas `test_*` sin argumentos con `assert` de Python. Este pequeño ejecutor no incluye fixtures ni plugins de pytest. String Calculator fija la función pública `add(numbers)` y Mars Rover usa `run(commands)`. El diseño interno queda a tu criterio.
 
 El taller contrasta la suite con una referencia y con una variante defectuosa por cada familia de entradas revelada. Para la primera variante, una cadena vacía produce 1 en vez de 0. Si tu test sigue pasando, falta una comprobación. Si falla con la referencia, merece la pena revisar la expectativa. También se comprueban ejemplos acumulativos para detectar regresiones y sugerir contraejemplos. Es una muestra finita de comportamientos. Las pruebas deben utilizar el contrato público y evitar depender de detalles internos o efectos secundarios.
 
-### Ejercicios de refactorización
+## Ejercicios de refactorización
 
-En **Katas → Refactorización · SOLID** se conservan los tres ejercicios originales con sus propias soluciones, pruebas de diseño y borradores. El logotipo de Téchne vuelve a la kata.
+En **Katas → Refactorización · SOLID** abre **Ejercicios** y elige una práctica. **Ver tests funcionales** muestra las pruebas que protegen el comportamiento actual. Cada ejecución comprueba también el diseño con casos adicionales. El logotipo de Téchne vuelve a String Calculator.
 
 
 | Ejercicio | Comportamiento que se conserva | Prueba de diseño |
@@ -96,6 +104,7 @@ En **Katas → Refactorización · SOLID** se conservan los tres ejercicios orig
 | SRP · La factura que lo hace todo | Subtotal, IVA y registro de la factura | Sustituye la impresora y el almacén |
 | OCP · Descuentos extensibles | Precios normales y premium | Inyecta un cliente con otra política |
 | DIP · Un notificador acoplado | Confirmación por correo | Inyecta un buzón y comprueba la llamada y su resultado |
+| OCP · [Avisos del Katayuno](http://127.0.0.1:8273/refactor.html?exercise=ocp-katayuno) | Lista y contador de asistentes | Suscribe un observador desconocido y verifica el orden de los avisos |
 
 Pulsa **Ejecutar** o usa **Ctrl + Enter** o **⌘ + Enter**. Los enlaces de línea en los resultados llevan al editor. La pestaña **Solución** muestra la referencia sin sobrescribir el borrador. Puedes arrastrar los separadores en escritorio, moverlos con las flechas o hacer doble clic para recuperar su tamaño inicial.
 

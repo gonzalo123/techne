@@ -52,11 +52,13 @@ export function showStatement(entry, index, solution) {
   );
   const picture = element("img");
   picture.alt = "";
+  const icon =
+    { SRP: "invoice", OCP: "discount", DIP: "mail" }[entry.principle] ??
+    "invoice";
   picture.src = new URL(
-    "../../styles/" +
-      ({ SRP: "invoice", OCP: "discount", DIP: "mail" }[entry.principle] ??
-        "invoice") +
-      ".svg",
+    entry.illustration
+      ? "../../exercises/" + entry.id + "/" + entry.illustration
+      : "../../styles/" + icon + ".svg",
     import.meta.url,
   );
   head.append(title, picture);
@@ -83,7 +85,13 @@ export function showStatement(entry, index, solution) {
     };
     body.append(copy);
   } else {
-    body.append(markdown(entry.statement[lang]));
+    const preview = element("details", "", "test-preview");
+    preview.append(
+      element("summary", t("showTests")),
+      element("p", t("testsHelp")),
+      element("pre", entry.tests.split(/^def design_/m, 1)[0].trim()),
+    );
+    body.append(preview, markdown(entry.statement[lang]));
     const complexity = entry.rules.find(
       (rule) => rule.id === "complexity.max_cyclomatic",
     );

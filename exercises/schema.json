@@ -20,6 +20,7 @@
     "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "version": { "type": "integer", "minimum": 1 },
     "title": { "$ref": "#/$defs/text" },
+    "illustration": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+[.]svg$" },
     "principle": { "type": "string", "minLength": 1 },
     "estimatedMinutes": { "type": "integer", "minimum": 1 },
     "difficulty": { "enum": ["beginner", "intermediate", "advanced"] },

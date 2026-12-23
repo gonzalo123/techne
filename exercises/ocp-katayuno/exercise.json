@@ -1,0 +1,25 @@
+{
+  "id": "ocp-katayuno",
+  "version": 1,
+  "title": { "es": "Avisos del Katayuno", "en": "Katayuno notifications" },
+  "principle": "OCP",
+  "illustration": "coffee.svg",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 25,
+  "statement": { "es": "statement.es.md", "en": "statement.en.md" },
+  "starter": "starter.py",
+  "tests": "tests.py",
+  "rules": [
+    { "id": "ocp.no_type_switch", "target": "Room" },
+    { "id": "complexity.max_cyclomatic", "max": 3 }
+  ],
+  "solution": {
+    "code": "solution.py",
+    "explanation": { "es": "explanation.es.md", "en": "explanation.en.md" }
+  },
+  "variants": {
+    "starter": { "functional": true, "design": false },
+    "solution": { "functional": true, "design": true },
+    "cheating": { "code": "cheating.py", "functional": true, "design": false }
+  }
+}

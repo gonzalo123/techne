@@ -48,7 +48,7 @@
   "escapeTab": "Leave the editor with the keyboard",
   "loadError": "Could not open this exercise. Reload the page.",
   "srp.max_methods": "{target} has {count} public methods. Keep at most {max}.",
-  "ocp.no_type_switch": "{target} branches on type. Delegate the operation to each customer.",
+  "ocp.no_type_switch": "{target} branches on type. Delegate the operation to each object.",
   "dip.constructor_injection": "Store the {dependency} parameter on the instance.",
   "dip.abstraction": "Annotate {dependency} with a class derived from ABC or Protocol.",
   "complexity.max_cyclomatic": "The complexity of {target} is {count}. The limit is {max}.",
@@ -185,5 +185,7 @@
   "demoAwardsHelp": "The demo covers 4 of 6 requirements. Earn “Kata complete” by solving all six in your own session.",
   "demoReview": "Choose a change to discuss",
   "demoBrowse": "Review changes",
-  "demoRefactorTitle": "Two paths or one sum"
+  "demoRefactorTitle": "Two paths or one sum",
+  "showTests": "View functional tests",
+  "testsHelp": "The app parameter contains your code. Running the tests also checks the design with additional cases."
 }

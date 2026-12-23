@@ -1,4 +1,4 @@
-import { translate as t } from "../ui/i18n.js";
+import { lang, translate as t } from "../ui/i18n.js";
 import { element } from "../ui/exercise.js";
 import { timeoutMs } from "../config.js";
 
@@ -17,7 +17,9 @@ export function feedback(session, kata, result, jump, refactor) {
     panel.append(
       element(
         "p",
-        t(text, { seconds: timeoutMs / 1000, module: kata.module }),
+        text === "practiceIntro" && kata.intro
+          ? kata.intro[lang]
+          : t(text, { seconds: timeoutMs / 1000, module: kata.module }),
         "prompt",
       ),
     );

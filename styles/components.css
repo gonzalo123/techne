@@ -422,3 +422,21 @@ dialog::backdrop {
     padding: 0;
   }
 }
+
+.test-preview {
+  margin: -10px 0 12px;
+}
+.test-preview summary {
+  cursor: pointer;
+  font: 600 13px var(--mono);
+  color: var(--green);
+  padding: 8px 0;
+}
+.test-preview p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.test-preview pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

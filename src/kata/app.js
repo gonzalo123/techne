@@ -139,6 +139,7 @@ function render() {
     element("pre", current.example),
   );
   $("#hint div").replaceChildren(markdown(current.hint[lang]));
+  if (current.test) $("#hint div").append(element("pre", current.test));
   $("#question").textContent = current.question[lang];
   $("#constraint").hidden = !session.constraint;
   $("#constraint").textContent = session.constraint;
@@ -362,6 +363,11 @@ async function main() {
   contract = loaded.contract;
   document.title = kata.title + " · Téchne";
   $("h1").textContent = kata.title;
+  if (kata.illustration)
+    $(".heading img").src = new URL(
+      "../../katas/" + kata.id + "/" + kata.illustration,
+      import.meta.url,
+    );
   $(".eyebrow").textContent =
     "// KATA " + String(loaded.index + 1).padStart(2, "0");
   for (const entry of loaded.catalog) {

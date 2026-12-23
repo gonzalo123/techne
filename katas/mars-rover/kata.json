@@ -1,0 +1,102 @@
+{
+  "id": "mars-rover",
+  "version": 1,
+  "title": "Mars Rover",
+  "module": "rover",
+  "function": "run",
+  "illustration": "rover.svg",
+  "source": "def run(commands):\n    pass\n",
+  "tests": "from rover import run\n\n\ndef test_stationary():\n    assert run(\"\") == \"0 0 N\"\n",
+  "intro": {
+    "es": "Ejecuta test_stationary en test_rover.py. Explica el fallo antes de editar rover.py.",
+    "en": "Run test_stationary in test_rover.py. Explain the failure before editing rover.py."
+  },
+  "steps": [
+    {
+      "title": { "es": "En reposo", "en": "At rest" },
+      "brief": {
+        "es": "Cada llamada a `run(commands)` inicia una misión en el origen mirando al norte. Devuelve la posición y el rumbo como texto `x y rumbo`. Sin órdenes, el rover se queda donde está.",
+        "en": "Each call to `run(commands)` starts a mission at the origin facing north. Return the final position and heading as the string `x y heading`. With no commands, the rover stays put."
+      },
+      "example": "run(\"\") → \"0 0 N\"",
+      "hint": {
+        "es": "Ya tienes el primer test. ¿Cuál es la respuesta más sencilla que lo satisface?",
+        "en": "The first test is ready. What is the simplest return value that passes it?"
+      },
+      "question": {
+        "es": "¿Qué decisión sobre las coordenadas puedes aplazar?",
+        "en": "Which decision about coordinates can you postpone?"
+      }
+    },
+    {
+      "title": { "es": "Avanzar", "en": "Move forward" },
+      "brief": {
+        "es": "Cada `F` avanza una casilla. De momento el rover mira al norte, así que aumenta la coordenada `y`. Prueba varias órdenes seguidas.",
+        "en": "Each `F` moves the rover one square. It still faces north, so `y` increases. Try several commands in a row."
+      },
+      "example": "run(\"FFF\") → \"0 3 N\"",
+      "test": "def test_forward():\n    assert run(\"FFF\") == \"0 3 N\"",
+      "hint": {
+        "es": "Prueba también con una sola orden. ¿Basta con contar las letras?",
+        "en": "Try a single command too. Is counting letters enough?"
+      },
+      "question": {
+        "es": "¿Qué ejemplo obligaría a dejar de contar letras?",
+        "en": "Which example would force you to stop counting letters?"
+      },
+      "pause": true
+    },
+    {
+      "title": { "es": "Girar sin avanzar", "en": "Turn in place" },
+      "brief": {
+        "es": "Una cadena de giros cambia solo el rumbo. `R` gira 90° a la derecha y `L` a la izquierda. En sentido horario los rumbos son `N E S W`. Tras cuatro giros vuelves al mismo rumbo.",
+        "en": "A sequence of turns changes only the heading. `R` turns 90° right and `L` turns left. Clockwise headings are `N E S W`. Four right turns bring you back to the same heading."
+      },
+      "example": "run(\"L\") → \"0 0 W\"",
+      "test": "def test_left_turn():\n    assert run(\"L\") == \"0 0 W\"",
+      "hint": {
+        "es": "Prueba a cruzar el límite entre norte y oeste en ambos sentidos.",
+        "en": "Try crossing the boundary between north and west in both directions."
+      },
+      "question": {
+        "es": "¿Dónde vive la regla que conecta los cuatro rumbos?",
+        "en": "Where does the rule connecting the four headings live?"
+      }
+    },
+    {
+      "title": { "es": "Seguir una ruta", "en": "Follow a route" },
+      "brief": {
+        "es": "Combina `F`, `L` y `R` en el orden recibido. Al este aumenta `x` y al oeste disminuye. Al sur disminuye `y`. El plano no tiene límites.",
+        "en": "Combine `F`, `L` and `R` in order. East increases `x`, west decreases it. South decreases `y`. The plane has no boundaries."
+      },
+      "example": "run(\"FRFF\") → \"2 1 E\"",
+      "test": "def test_route():\n    assert run(\"FRFF\") == \"2 1 E\"",
+      "hint": {
+        "es": "Compara `FR` y `RF`. Tienen las mismas letras. ¿Qué necesitas recordar después de cada una?",
+        "en": "Compare `FR` with `RF`. The letters are the same. What must you remember after each one?"
+      },
+      "question": {
+        "es": "¿Cómo separas la lectura de órdenes, el movimiento y el formato de la respuesta?",
+        "en": "How do you separate reading commands, moving and formatting the result?"
+      },
+      "pause": true
+    },
+    {
+      "title": { "es": "Marcha atrás", "en": "Reverse" },
+      "brief": {
+        "es": "La orden `B` retrocede una casilla sin cambiar el rumbo. Puede aparecer en cualquier punto del recorrido. Todas las órdenes de entrada son válidas.",
+        "en": "The `B` command moves one square backwards without changing the heading. It may appear anywhere in a route. All input commands are valid."
+      },
+      "example": "run(\"RB\") → \"-1 0 E\"",
+      "test": "def test_reverse():\n    assert run(\"RB\") == \"-1 0 E\"",
+      "hint": {
+        "es": "Prueba un avance seguido de un retroceso. ¿Puedes reutilizar la regla de movimiento?",
+        "en": "Try a forward step followed by a backward one. Could both share a movement rule?"
+      },
+      "question": {
+        "es": "¿Cuántos sitios tocaste para añadir B? ¿Qué ganarías y qué perderías al representar cada orden con el patrón Command?",
+        "en": "How many places did you change to add B? What would you gain and lose by representing each instruction with the Command pattern?"
+      }
+    }
+  ]
+}

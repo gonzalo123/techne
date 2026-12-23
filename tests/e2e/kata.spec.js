@@ -247,3 +247,36 @@ test("milestones open the exact change, survive reload and belong to this sessio
   await page.click("#restart");
   await expect(progress).toContainText("0/5");
 });
+
+test("Mars Rover starts red, offers example tests and keeps its own history", async ({
+  page,
+}) => {
+  await page.click("#catalog");
+  await page.getByRole("link", { name: "Mars Rover" }).click({ timeout: 3000 });
+  await expect(page.locator("#testsFile .filebar")).toContainText(
+    "test_rover.py",
+  );
+  await expect(page.locator("#feedback")).toContainText("test_stationary");
+  await expect(page.locator("#tests")).toContainText('assert run("")');
+  await run(page, "Rojo útil");
+  await write(page, "source", 'def run(commands): return "0 0 N"');
+  await run(page, "Todo en verde");
+  await expect(page.locator("#achievements")).toContainText("2/5");
+  await page.click("#advance");
+  await page.click("#hint summary");
+  const extra = await page.locator("#hint pre").innerText();
+  await write(
+    page,
+    "tests",
+    (await page.locator("#tests .cm-content").innerText()) + "\n\n" + extra,
+  );
+  await run(page, "Rojo útil");
+  await page.click("[data-lang=en]");
+  await expect(page.locator("#brief")).toContainText("Move forward");
+  await page.click("#catalog");
+  await page.locator("#kataLinks a").first().click();
+  await expect(page.locator("#achievements")).toContainText("0/5");
+  await page.goto("./?kata=mars-rover");
+  await expect(page.locator("#tests")).toContainText("test_forward");
+  await expect(page.locator("#achievements")).toContainText("3/5");
+});

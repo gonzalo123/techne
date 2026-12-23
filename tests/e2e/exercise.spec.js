@@ -46,3 +46,27 @@ test("syntax error, jump to line and reset", async ({ page }) => {
   await expect(page.locator(".cm-content")).toContainText("class Invoice");
   await expect(page.locator(".pending")).toHaveCount(2);
 });
+
+test("Katayuno exposes the functional tests while reserving the unknown observer", async ({
+  page,
+}) => {
+  await page.goto("./refactor.html?exercise=ocp-katayuno");
+  await expect(page.locator("h1")).toHaveText("Avisos del Katayuno", {
+    timeout: 3000,
+  });
+  await page.click("#statement summary");
+  await expect(page.locator("#statement pre")).toContainText(
+    "test_subscribers",
+  );
+  await expect(page.locator("#statement pre")).not.toContainText(
+    "design_new_observer",
+  );
+  await page.click("#run");
+  await expect(page.locator(".category").last()).toContainText(
+    "observador nuevo",
+  );
+  await page.click("[data-lang=en]");
+  await expect(page.locator("#statement summary")).toContainText(
+    "functional tests",
+  );
+});

@@ -87,6 +87,11 @@ async function select(index) {
   }
   if (token !== selection) return;
   current = index;
+  const url = new URL(location.href);
+  if (url.searchParams.has("exercise")) {
+    url.searchParams.set("exercise", data.id);
+    history.replaceState(null, "", url);
+  }
   entry = data;
   solution = false;
   result = null;
@@ -174,10 +179,12 @@ async function main() {
   $("#run kbd").textContent = shortcut;
   executor.start();
   entries = await catalog();
+  const requested =
+    new URL(location.href).searchParams.get("exercise") ?? read("current");
   await select(
     Math.max(
       0,
-      entries.findIndex((e) => e.id === read("current")),
+      entries.findIndex((e) => e.id === requested),
     ),
   );
   $("#catalog").onclick = () => {

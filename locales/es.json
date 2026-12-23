@@ -48,7 +48,7 @@
   "escapeTab": "Salir del editor con el teclado",
   "loadError": "No se pudo abrir el ejercicio. Recarga la página.",
   "srp.max_methods": "{target} tiene {count} métodos públicos. Deja como máximo {max}.",
-  "ocp.no_type_switch": "{target} decide según el tipo. Delega la operación en cada cliente.",
+  "ocp.no_type_switch": "{target} decide según el tipo. Delega la operación en cada objeto.",
   "dip.constructor_injection": "Guarda el parámetro {dependency} en un atributo de la instancia.",
   "dip.abstraction": "Anota {dependency} con una clase que herede de ABC o Protocol.",
   "complexity.max_cyclomatic": "La complejidad de {target} es {count}. El máximo es {max}.",
@@ -185,5 +185,7 @@
   "demoAwardsHelp": "La demo recorre 4 de los 6 requisitos. Para conseguir «Kata completa», resuelve los seis en tu propia sesión.",
   "demoReview": "Elegid un cambio para debatir",
   "demoBrowse": "Ver los cambios",
-  "demoRefactorTitle": "Dos caminos o una sola suma"
+  "demoRefactorTitle": "Dos caminos o una sola suma",
+  "showTests": "Ver tests funcionales",
+  "testsHelp": "El parámetro app contiene tu código. Al ejecutar se comprueba también el diseño con otros casos."
 }

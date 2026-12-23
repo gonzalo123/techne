@@ -6,6 +6,14 @@
 4. Define en `contract.py` una colección `EXAMPLES` con un grupo de valores por paso. El motor actual espera una función pública de un argumento. Usa datos serializables en JSON. Implementa `reference(value)` y `mutant(index)`. La segunda devuelve una función que falla solo para la familia de entradas indicada. Las dos deben ser deterministas y ejecutables con la biblioteca estándar de Pyodide.
 5. Comprueba en pytest que el fallo de cada mutante se limita a su requisito. Añade un ciclo de ejemplo y revisa cómo se lee el primer rojo. Las pruebas de navegador del catálogo original suponen que String Calculator es la primera kata.
 
+Si entregas un primer test listo para ejecutar, puedes personalizar el mensaje inicial con `intro.es` e `intro.en`. Cada paso admite un campo `test` opcional con código Python que aparece al desplegar la pista. En [Mars Rover](katas/mars-rover/kata.json) puedes ver ambos usos. El campo opcional `illustration` indica el nombre de un SVG en la carpeta de la kata.
+
+## Añadir un ejercicio de refactorización
+
+Copia [Avisos del Katayuno](exercises/ocp-katayuno/) y registra el nuevo identificador en `exercises/catalog.json`. El manifiesto debe cumplir [el esquema](exercises/schema.json). Coloca las funciones `test_*` antes de las funciones `design_*` en `tests.py`. El enunciado muestra el código anterior a la primera función `design_*`. El evaluador ejecuta ambos grupos. Usa una descripción bilingüe separada por `|` en cada docstring.
+
+Ejecuta `python3 -m pytest -q tests/exercises` para comprobar las variantes inicial, correcta y tramposa. Puedes abrir el ejercicio con `refactor.html?exercise=tu-identificador`.
+
 La aplicación carga el contrato de la carpeta publicada. Los JSON de sesiones no pueden sustituirlo. Como los contratos y las variantes de ejercicio son código ejecutable, revisa cualquier PR antes de ejecutar sus pruebas en tu equipo.
 
 # Téchne

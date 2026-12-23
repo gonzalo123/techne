@@ -1,1 +1,8 @@
-{ "exercises": ["srp-invoice", "ocp-discounts", "dip-notifications"] }
+{
+  "exercises": [
+    "srp-invoice",
+    "ocp-discounts",
+    "dip-notifications",
+    "ocp-katayuno"
+  ]
+}

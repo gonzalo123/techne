@@ -798,3 +798,14 @@ dialog::backdrop {
     display: none;
   }
 }
+
+#hint pre {
+  padding: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--bar);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow-x: auto;
+}
