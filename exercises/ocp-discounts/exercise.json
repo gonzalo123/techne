@@ -1,0 +1,49 @@
+{
+  "id": "ocp-discounts",
+  "version": 1,
+  "title": {
+    "es": "Descuentos extensibles",
+    "en": "Extensible discounts"
+  },
+  "principle": "OCP",
+  "difficulty": "beginner",
+  "estimatedMinutes": 20,
+  "statement": {
+    "es": "statement.es.md",
+    "en": "statement.en.md"
+  },
+  "starter": "starter.py",
+  "tests": "tests.py",
+  "rules": [
+    {
+      "id": "ocp.no_type_switch",
+      "target": "DiscountCalculator"
+    },
+    {
+      "id": "complexity.max_cyclomatic",
+      "max": 4
+    }
+  ],
+  "solution": {
+    "code": "solution.py",
+    "explanation": {
+      "es": "explanation.es.md",
+      "en": "explanation.en.md"
+    }
+  },
+  "variants": {
+    "starter": {
+      "functional": true,
+      "design": false
+    },
+    "solution": {
+      "functional": true,
+      "design": true
+    },
+    "cheating": {
+      "code": "cheating.py",
+      "functional": true,
+      "design": false
+    }
+  }
+}

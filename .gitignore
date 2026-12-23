@@ -1,0 +1,13 @@
+.codegraph/
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+test-results/
+playwright-report/
+.DS_Store
+
+# Share the launch profiles while keeping personal editor settings local.
+!/.vscode/
+/.vscode/*
+!/.vscode/launch.json

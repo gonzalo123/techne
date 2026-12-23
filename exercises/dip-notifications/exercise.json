@@ -1,0 +1,55 @@
+{
+  "id": "dip-notifications",
+  "version": 1,
+  "title": {
+    "es": "Un notificador acoplado",
+    "en": "A tightly coupled notifier"
+  },
+  "principle": "DIP",
+  "difficulty": "beginner",
+  "estimatedMinutes": 20,
+  "statement": {
+    "es": "statement.es.md",
+    "en": "statement.en.md"
+  },
+  "starter": "starter.py",
+  "tests": "tests.py",
+  "rules": [
+    {
+      "id": "dip.constructor_injection",
+      "target": "OrderService",
+      "dependency": "notifier"
+    },
+    {
+      "id": "dip.abstraction",
+      "target": "OrderService",
+      "dependency": "notifier"
+    },
+    {
+      "id": "complexity.max_cyclomatic",
+      "max": 4
+    }
+  ],
+  "solution": {
+    "code": "solution.py",
+    "explanation": {
+      "es": "explanation.es.md",
+      "en": "explanation.en.md"
+    }
+  },
+  "variants": {
+    "starter": {
+      "functional": true,
+      "design": false
+    },
+    "solution": {
+      "functional": true,
+      "design": true
+    },
+    "cheating": {
+      "code": "cheating.py",
+      "functional": true,
+      "design": false
+    }
+  }
+}

@@ -1,0 +1,376 @@
+body {
+  max-width: 1800px;
+  margin: auto;
+  height: 100dvh;
+  padding: 0 clamp(18px, 3vw, 60px);
+  display: grid;
+  grid-template-rows: 80px minmax(0, 1fr) 46px;
+  min-height: 570px;
+}
+header,
+footer,
+.bar,
+.languages,
+.progress,
+.brand,
+.filename,
+.results h2,
+footer > span {
+  display: flex;
+  align-items: center;
+}
+header {
+  gap: 26px;
+  position: relative;
+  z-index: 10;
+}
+.brand {
+  font-size: 28px;
+  letter-spacing: -1.6px;
+  font-weight: 600;
+  line-height: 1;
+  gap: 0;
+}
+.brand span {
+  color: #13834d;
+}
+.brand img {
+  width: 37px;
+  margin-right: 11px;
+}
+.menu {
+  position: relative;
+  padding-left: 22px;
+  border-left: 1px solid var(--rule);
+}
+#catalog {
+  gap: 10px;
+  font-size: 14px;
+}
+#catalog [data-icon="down"] svg {
+  width: 14px;
+}
+#choices {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 20px;
+  min-width: 330px;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  padding: 5px;
+  border-radius: 4px;
+  box-shadow: 3px 4px var(--ink);
+}
+#choices button {
+  width: 100%;
+  justify-content: start;
+  padding: 12px;
+  gap: 14px;
+}
+#choices b {
+  color: var(--green);
+}
+#choices small {
+  margin-left: auto;
+  color: var(--muted);
+}
+#choices [aria-current="true"] {
+  background: var(--mint);
+}
+.progress {
+  margin-left: auto;
+  gap: 10px;
+  font-size: 13px;
+}
+#segments {
+  display: flex;
+  gap: 4px;
+  max-width: 140px;
+}
+#segments span {
+  width: 23px;
+  border: 1px solid #859186;
+  height: 10px;
+  background: #e6e9dd;
+}
+#segments .done {
+  background: var(--green);
+  border-color: var(--green);
+}
+.languages {
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.languages button {
+  border: 0;
+  border-radius: 0;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+.languages button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+main {
+  display: grid;
+  grid-template-columns: clamp(355px, var(--lesson, 36%), 60%) 1px minmax(
+      0,
+      1fr
+    );
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  box-shadow: 2px 3px #344c3e;
+  overflow: hidden;
+}
+.lesson,
+.workspace,
+#console {
+  display: grid;
+  grid-template-rows: 54px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+.workspace {
+  grid-template-rows: 54px minmax(0, 1fr) 1px max(158px, var(--console, 24%));
+}
+.workspace.expanded {
+  --console: 65% !important;
+}
+#console {
+  grid-template-rows: 41px minmax(0, 1fr);
+}
+#statement,
+#feedback {
+  overflow: auto;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.bar {
+  background: var(--bar);
+  border-bottom: 1px solid var(--rule);
+  padding: 0 18px;
+  gap: 12px;
+}
+.divider {
+  background: var(--edge);
+  position: relative;
+  z-index: 4;
+  touch-action: none;
+}
+.divider:after {
+  content: "";
+  position: absolute;
+  inset: 0 -4px;
+  cursor: col-resize;
+}
+#horizontal:after {
+  inset: -4px 0;
+  cursor: row-resize;
+}
+.divider:hover,
+.divider:focus-visible {
+  background: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+}
+footer {
+  gap: 25px;
+  font-size: 12px;
+  color: var(--muted);
+}
+footer > span {
+  gap: 7px;
+}
+footer svg {
+  width: 16px;
+}
+#runtime {
+  color: #835514;
+}
+#runtime:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+}
+#runtime.ready {
+  color: var(--green);
+}
+#runtime.unavailable {
+  color: #983a21;
+}
+#cursor {
+  margin-left: auto;
+}
+#help {
+  font-size: 12px;
+  font-weight: 400;
+  padding: 4px;
+}
+@media (min-width: 1500px) {
+  main {
+    --lesson: 35%;
+  }
+  body {
+    grid-template-rows: 90px minmax(0, 1fr) 52px;
+  }
+}
+@media (max-height: 740px) and (min-width: 861px) {
+  body {
+    grid-template-rows: 60px minmax(0, 1fr) 38px;
+  }
+  .workspace {
+    --console: 150px;
+  }
+}
+@media (max-width: 1050px) {
+  header {
+    gap: 14px;
+  }
+  .menu {
+    padding-left: 12px;
+  }
+  .bar {
+    padding: 0 12px;
+    gap: 6px;
+  }
+}
+@media (max-width: 860px) {
+  body {
+    height: auto;
+    min-height: 100dvh;
+    display: block;
+    padding: 0 14px;
+  }
+  header {
+    height: 65px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .brand img {
+    width: 30px;
+    margin-right: 7px;
+  }
+  .menu {
+    position: static;
+    padding: 0;
+    border: 0;
+  }
+  #choices {
+    left: 0;
+    top: 56px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #choices button {
+    white-space: normal;
+    text-align: left;
+  }
+  .progress > span {
+    display: none;
+  }
+  main {
+    display: block;
+  }
+  .lesson {
+    display: block;
+  }
+  .bar {
+    height: 50px;
+  }
+  .divider {
+    display: none;
+  }
+  .workspace {
+    height: 850px;
+    max-height: 120dvh;
+    min-height: 650px;
+    grid-template-rows: 50px minmax(0, 1fr) max(230px, var(--console, 29%));
+    border-top: 1px solid var(--edge);
+  }
+  #console {
+    border-top: 1px solid var(--edge);
+  }
+  .results {
+    height: 41px;
+  }
+  footer {
+    height: 46px;
+    gap: 10px;
+  }
+  #help {
+    margin-left: auto;
+  }
+  #cursor {
+    display: none;
+  }
+}
+@media (max-width: 580px) {
+  .brand {
+    font-size: 20px;
+  }
+  #catalog {
+    padding: 6px;
+    gap: 3px;
+  }
+  #catalog i:first-child,
+  .progress #segments,
+  #reset span,
+  #run kbd,
+  #saved i {
+    display: none;
+  }
+  .languages button {
+    padding: 5px 7px;
+  }
+  .progress {
+    font-size: 12px;
+  }
+  .workspace {
+    min-height: 720px;
+  }
+  footer,
+  .bar button {
+    font-size: 12px;
+  }
+  #help span {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .brand img {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .bar {
+    gap: 2px;
+    padding: 0 6px;
+  }
+  header {
+    gap: 4px;
+  }
+  .progress {
+    font-size: 11px;
+  }
+  footer {
+    font-size: 10px;
+  }
+}
+.workspace.evaluated {
+  --console: clamp(225px, 32%, 320px);
+}
+@media (max-width: 860px) {
+  .workspace.evaluated {
+    --console: 43%;
+  }
+}
+@media (min-width: 861px) and (max-width: 1120px) {
+  .workspace {
+    container: workspace / inline-size;
+  }
+}

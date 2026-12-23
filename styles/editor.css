@@ -1,0 +1,169 @@
+:is(#editor, .code-editor) {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #fffef9;
+}
+:is(#editor, .code-editor) .cm-editor {
+  height: 100%;
+  font-size: clamp(14px, 1.08vw, 17px);
+}
+:is(#editor, .code-editor) .cm-editor.cm-focused {
+  outline: none;
+}
+:is(#editor, .code-editor) .cm-scroller {
+  font-family: var(--mono);
+  min-height: 0;
+  line-height: 1.56;
+  overflow: auto;
+}
+:is(#editor, .code-editor) .cm-line {
+  padding: 0 18px;
+}
+:is(#editor, .code-editor) .cm-content {
+  padding: 15px 0 48px;
+  caret-color: var(--green);
+}
+:is(#editor, .code-editor) .cm-gutters {
+  background: #f8f8ef;
+  color: #818a7e;
+  border-right: 1px solid #e6e9dc;
+  min-width: 48px;
+  justify-content: end;
+}
+:is(#editor, .code-editor) .cm-lineNumbers .cm-gutterElement {
+  padding: 0 6px 0 9px;
+  min-width: 32px;
+  font-size: 0.92em;
+  line-height: 1.7;
+}
+:is(#editor, .code-editor) .cm-activeLine,
+:is(#editor, .code-editor) .cm-activeLineGutter {
+  background: rgb(45 124 59 / 8%);
+}
+:is(#editor, .code-editor) .cm-activeLineGutter {
+  color: var(--green);
+}
+:is(#editor, .code-editor) .cm-cursor {
+  border-left: 2px solid var(--green);
+}
+:is(#editor, .code-editor) .cm-selectionBackground {
+  background: #cce6d6;
+}
+@media (max-height: 800px) {
+  :is(#editor, .code-editor) .cm-editor {
+    font-size: 14px;
+  }
+  :is(#editor, .code-editor) .cm-scroller {
+    line-height: 1.45;
+  }
+  :is(#editor, .code-editor) .cm-lineNumbers .cm-gutterElement {
+    line-height: 1.58;
+  }
+}
+@media (max-width: 580px) {
+  :is(#editor, .code-editor) .cm-editor {
+    font-size: 13px;
+  }
+  :is(#editor, .code-editor) .cm-line {
+    padding: 0 9px;
+  }
+  :is(#editor, .code-editor) .cm-gutters,
+  :is(#editor, .code-editor) .cm-lineNumbers .cm-gutterElement {
+    min-width: 32px;
+    padding-right: 4px;
+  }
+}
+
+/* CodeMirror draws selections in a layer behind the text. */
+:is(#editor, .code-editor) .cm-focused .cm-selectionBackground {
+  background: #96cdbe;
+}
+:is(#editor, .code-editor) .cm-selectionMatch {
+  background: rgb(85 175 139 / 14%);
+  outline: 1px solid #78ad97;
+}
+:is(#editor, .code-editor) .cm-matchingBracket {
+  outline: 1px solid #579a73;
+  background: rgb(82 177 115 / 18%);
+}
+:is(#editor, .code-editor) .cm-foldGutter {
+  font: 14px/1.5 var(--mono);
+  color: #537860;
+  width: 16px;
+}
+:is(#editor, .code-editor) .cm-foldPlaceholder {
+  border: 1px solid var(--rule);
+  background: var(--mint);
+  color: var(--green);
+}
+:is(#editor, .code-editor) .cm-panels {
+  background: var(--bar);
+  color: var(--ink);
+  border-color: var(--rule);
+  flex-shrink: 0;
+  max-height: 65%;
+  overflow: auto;
+}
+.cm-panels .cm-panel.cm-search {
+  padding: 5px 25px 5px 9px;
+  font: 12px/1.6 var(--mono);
+}
+.cm-search .cm-button,
+.cm-search .cm-textfield {
+  font: 12px var(--mono);
+  background: var(--paper);
+  border: 1px solid #9fae9f;
+  border-radius: 3px;
+  padding: 4px;
+  color: var(--ink);
+}
+.cm-search input[type="checkbox"] {
+  accent-color: var(--green);
+  vertical-align: middle;
+}
+.cm-search button[name="close"] {
+  padding: 4px 6px;
+}
+.cm-search .cm-textfield {
+  max-width: 45%;
+  width: 155px;
+}
+.cm-search label {
+  white-space: nowrap;
+}
+:is(#editor, .code-editor) .cm-searchMatch {
+  background: rgb(235 180 65 / 34%);
+}
+:is(#editor, .code-editor) .cm-searchMatch-selected {
+  outline: 2px solid #a1721b;
+}
+body .cm-tooltip.cm-tooltip-autocomplete,
+body .cm-tooltip.cm-tooltip-lint {
+  z-index: 12;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  box-shadow: 2px 3px #344c3e;
+  font: 13px/1.5 var(--mono);
+  max-width: min(420px, 90vw);
+  overflow-wrap: anywhere;
+}
+body .cm-tooltip.cm-tooltip-autocomplete ul {
+  font: inherit;
+  max-height: min(210px, 35vh);
+}
+body .cm-tooltip.cm-tooltip-autocomplete ul li {
+  padding: 3px 9px;
+}
+body .cm-tooltip.cm-tooltip-autocomplete ul li[aria-selected] {
+  background: var(--green);
+  color: #fff;
+}
+body .cm-tooltip-autocomplete .cm-completionMatchedText {
+  font-weight: 600;
+}
+body .cm-tooltip-autocomplete .cm-completionDetail {
+  font-family: Plex, sans-serif;
+}

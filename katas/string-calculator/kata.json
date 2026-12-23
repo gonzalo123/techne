@@ -1,0 +1,110 @@
+{
+  "id": "string-calculator",
+  "version": 1,
+  "module": "calculator",
+  "function": "add",
+  "title": "String Calculator",
+  "source": "def add(numbers):\n    pass\n",
+  "tests": "from calculator import add\n\n\ndef test_empty_string():\n    pass\n",
+  "steps": [
+    {
+      "title": { "es": "La cadena vacía", "en": "The empty string" },
+      "brief": {
+        "es": "Escribe una función `add(numbers)` que reciba una cadena de texto. Si la cadena está vacía, debe devolver cero.",
+        "en": "Write a function `add(numbers)` that accepts a string. An empty string should return zero."
+      },
+      "example": "add(\"\") → 0",
+      "hint": {
+        "es": "Sustituye `pass` en el test por `assert add(\"\") == 0`. Ejecuta los tests antes de tocar la calculadora. ¿Por qué falla?",
+        "en": "Replace `pass` in the test with `assert add(\"\") == 0`. Run the tests before changing the calculator. Why does it fail?"
+      },
+      "question": {
+        "es": "¿Cuál es la implementación más pequeña que puedes defender con este test?",
+        "en": "What is the smallest implementation you can justify with this test?"
+      }
+    },
+    {
+      "title": { "es": "Un solo número", "en": "A single number" },
+      "brief": {
+        "es": "Cuando la cadena contiene un entero no negativo, devuelve ese número. Conserva el comportamiento anterior.",
+        "en": "If the string contains one non-negative integer, return that number. Keep the previous behaviour."
+      },
+      "example": "add(\"7\") → 7",
+      "hint": {
+        "es": "Añade otra función `test_*`. Prueba también con dos cifras. ¿Qué pasaría si devolvieras siempre 7?",
+        "en": "Add another `test_*` function. Try two digits too. What would happen if you always returned 7?"
+      },
+      "question": {
+        "es": "¿Qué decisión de diseño pudiste posponer? ¿Qué te hizo cambiar de idea?",
+        "en": "What design decision could you defer? What made you change your mind?"
+      },
+      "pause": true
+    },
+    {
+      "title": { "es": "Dos sumandos", "en": "Two numbers" },
+      "brief": {
+        "es": "Admite dos enteros no negativos separados por una coma. Devuelve su suma.",
+        "en": "Accept two non-negative integers separated by a comma. Return their sum."
+      },
+      "example": "add(\"2,3\") → 5",
+      "hint": {
+        "es": "Elige un par cuyo resultado sea diferente de cada sumando. Observa qué excepción provoca el primer intento.",
+        "en": "Choose a pair whose sum differs from either number. Look at the exception you get on your first attempt."
+      },
+      "question": {
+        "es": "¿En qué momento tu función empezó a hacer dos cosas distintas? ¿Merece la pena separarlas ya?",
+        "en": "When did your function start doing two different things? Is it worth separating them yet?"
+      }
+    },
+    {
+      "title": { "es": "Una lista de números", "en": "A list of numbers" },
+      "brief": {
+        "es": "La cadena puede contener cualquier cantidad de enteros no negativos separados por comas. Suma todos los valores.",
+        "en": "The string can contain any number of comma-separated non-negative integers. Add every value."
+      },
+      "example": "add(\"1,2,3,4\") → 10",
+      "hint": {
+        "es": "Si tu test nació en verde, comprueba que detectaría un cambio en el resultado. No rompas tu código a propósito.",
+        "en": "If your test was green immediately, check whether it detects a changed result. There is no need to break working code."
+      },
+      "question": {
+        "es": "¿Cuánto cambió el código al pasar de dos sumandos a muchos? Comparad las dos versiones.",
+        "en": "How much code changed when you went from two numbers to many? Compare the two versions."
+      },
+      "pause": true
+    },
+    {
+      "title": { "es": "Saltos de línea", "en": "Line breaks" },
+      "brief": {
+        "es": "Una coma o un salto de línea pueden separar dos números. Ambos separadores pueden aparecer en la misma cadena.",
+        "en": "A comma or a line break can separate two numbers. Both separators may occur in the same string."
+      },
+      "example": "add(\"1\\n2,3\") → 6",
+      "hint": {
+        "es": "Prueba un caso en el que solo cambie un separador. ¿Puedes reutilizar la suma que ya funciona?",
+        "en": "Try a case where only one separator changes. Can you reuse the addition that already works?"
+      },
+      "question": {
+        "es": "¿Qué nombre pondrías a la parte que interpreta la entrada? ¿Ese nombre aclara el código?",
+        "en": "What would you call the part that interprets the input? Does that name clarify the code?"
+      }
+    },
+    {
+      "title": { "es": "Elige el separador", "en": "Choose a delimiter" },
+      "brief": {
+        "es": "Si la cadena comienza por `//`, el siguiente carácter indica el separador. Tras el salto de línea vienen los números. Conserva los formatos anteriores.",
+        "en": "If the string starts with `//`, the next character specifies the delimiter. Numbers follow a line break. Preserve the earlier formats."
+      },
+      "example": "add(\"//;\\n2;5\") → 7",
+      "hint": {
+        "es": "Prueba otro separador, por ejemplo `|`. Si usas expresiones regulares, recuerda que algunos caracteres tienen significado propio.",
+        "en": "Try another delimiter such as `|`. If you use regular expressions, some characters have special meanings."
+      },
+      "question": {
+        "es": "¿Qué concepto emergió con el último cambio? Si volvieseis a empezar, ¿cuándo lo introduciríais y por qué?",
+        "en": "Which concept emerged with the last change? Starting again, when would you introduce it and why?"
+      },
+      "pause": true
+    }
+  ]
+}

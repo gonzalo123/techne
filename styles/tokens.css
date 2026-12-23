@@ -1,0 +1,136 @@
+@font-face {
+  font-family: Plex;
+  src: url(../vendor/fonts/ibm-plex-sans-latin-400-normal.woff2);
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url(../vendor/fonts/ibm-plex-sans-latin-600-normal.woff2);
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mono;
+  src: url(../vendor/fonts/ibm-plex-mono-latin-400-normal.woff2);
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mono;
+  src: url(../vendor/fonts/ibm-plex-mono-latin-600-normal.woff2);
+  font-weight: 600;
+  font-display: swap;
+}
+:root {
+  --paper: #fdfcf6;
+  --bg: #f4f3e9;
+  --ink: #202f29;
+  --muted: #596760;
+  --green: #105e42;
+  --mint: #dfefdc;
+  --edge: #58695c;
+  --rule: #c8cebf;
+  --bar: #f2f3e9;
+  --mono: Mono, monospace;
+  color: var(--ink);
+  font:
+    16px/1.5 Plex,
+    sans-serif;
+  background: var(--bg);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p,
+pre,
+ol {
+  margin: 0;
+}
+button,
+code,
+kbd,
+pre,
+header,
+footer,
+.bar,
+.eyebrow,
+.meta,
+.prompt,
+.limit {
+  font-family: var(--mono);
+}
+button {
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 7px 10px;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+button:hover:enabled {
+  background-color: #e3e9db;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #227b5d;
+  outline-offset: -2px;
+}
+.primary {
+  color: #fff;
+  background: var(--green);
+  border: 1px solid #113e2b;
+  box-shadow: 0 2px 0 #113e2b;
+  padding: 7px 15px;
+}
+.primary:hover:enabled {
+  background: #167954;
+}
+.primary:active:enabled {
+  box-shadow: none;
+  transform: translateY(2px);
+}
+.secondary {
+  background: var(--paper);
+  border-color: var(--edge);
+}
+i,
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+::selection {
+  background: #c9e6d3;
+}
+* {
+  scrollbar-color: #b9c3b4 transparent;
+  scrollbar-width: thin;
+}

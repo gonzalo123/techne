@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo · String Calculator · Téchne</title>
+    <link rel="icon" href="./styles/mark.svg" />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+    <link rel="stylesheet" href="./styles/editor.css" />
+    <link rel="stylesheet" href="./styles/kata.css" />
+    <link rel="stylesheet" href="./styles/achievements.css" />
+    <link rel="stylesheet" href="./styles/demo.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><img src="./styles/mark.svg" alt="" />Téchne<span>_</span></a
+      >
+      <div class="menu">
+        <span class="demo-tag">DEMO</span> <b>String Calculator</b>
+      </div>
+      <button id="full" data-label="demoFull">
+        <i data-icon="expand"></i>
+      </button>
+      <div class="languages">
+        <button data-lang="es" aria-label="Español">ES</button
+        ><button data-lang="en" aria-label="English">EN</button>
+      </div>
+      <a class="exit secondary" href="./" data-t="demoPractice"></a>
+    </header>
+    <main>
+      <section class="lesson">
+        <div class="bar">
+          <span id="counter"></span><button id="auto" disabled></button>
+        </div>
+        <article id="statement" aria-live="polite">
+          <div class="heading">
+            <div>
+              <div class="eyebrow">// KATAYUNOS</div>
+              <h1></h1>
+            </div>
+            <img src="./styles/calculator.svg" alt="" />
+          </div>
+          <div id="brief">
+            <p></p>
+            <pre></pre>
+          </div>
+          <section class="discussion">
+            <h3 data-t="think"></h3>
+            <p></p>
+          </section>
+        </article>
+        <nav class="player">
+          <button
+            id="achievements"
+            aria-haspopup="dialog"
+            aria-controls="achievementsDialog"
+            disabled
+          >
+            <img src="./styles/trophy.svg" alt="" />
+            <span aria-live="polite" aria-atomic="true">
+              <span id="achievementCount"></span>
+              <strong id="achievementTitle"></strong>
+            </span>
+            <i data-icon="right"></i>
+          </button>
+          <div id="timeline"></div>
+          <div class="controls">
+            <button id="back" class="secondary" disabled>
+              <i data-icon="left"></i><span data-t="demoBack"></span>
+            </button>
+            <button id="next" class="primary" disabled></button>
+          </div>
+        </nav>
+      </section>
+      <div id="vertical"></div>
+      <section class="workspace">
+        <div class="bar cycle">
+          <ol id="phases">
+            <li class="red" data-t="red"></li>
+            <li class="green" data-t="green"></li>
+            <li class="refactor" data-t="refactor"></li>
+          </ol>
+          <span id="requirement"></span>
+        </div>
+        <div id="files">
+          <section class="file">
+            <div class="filebar">
+              <i data-icon="functional"></i>test_calculator.py
+            </div>
+            <div class="code-editor" id="tests"></div>
+          </section>
+          <section class="file">
+            <div class="filebar"><i data-icon="file"></i>calculator.py</div>
+            <div class="code-editor" id="source"></div>
+          </section>
+        </div>
+        <div id="horizontal"></div>
+        <section id="console">
+          <div class="bar results">
+            <h2><i data-icon="terminal"></i><span data-t="results"></span></h2>
+            <span id="summary"></span>
+            <button
+              id="compare"
+              hidden
+              data-t="demoCompare"
+              class="secondary"
+            ></button>
+          </div>
+          <div id="feedback" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+    <footer>
+      <span id="runtime"></span>
+      <span data-t="demoLocal"></span>
+      <span data-t="demoKeys"></span>
+    </footer>
+    <dialog id="achievementsDialog" aria-labelledby="achievementHeading">
+      <div class="dialogHead">
+        <h2 id="achievementHeading" data-t="demoAwards"></h2>
+        <b></b>
+        <button data-label="close">×</button>
+      </div>
+      <ol></ol>
+      <p data-t="demoAwardsHelp"></p>
+    </dialog>
+    <dialog id="diff" aria-labelledby="diffTitle">
+      <div class="dialogHead">
+        <h2 id="diffTitle"></h2>
+        <button data-label="close">×</button>
+      </div>
+      <h3></h3>
+      <div class="comparison"></div>
+      <p></p>
+    </dialog>
+    <script type="module" src="./src/demo/app.js"></script>
+  </body>
+</html>
