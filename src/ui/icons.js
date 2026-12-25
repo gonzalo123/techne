@@ -1,4 +1,5 @@
 const paths = {
+  arrow: "M4 12h16m-7-7 7 7-7 7",
   search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6",
   history: "M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l4 2",
   coffee:
@@ -13,6 +14,9 @@ const paths = {
   file: "M5 2h9l5 5v15H5zM14 2v6h5M10 12l-2 2 2 2m4-4 2 2-2 2",
   reset: "M3 4v6h6M3 10a9 9 0 1 1 2 8",
   play: "M5 3l15 9-15 9z",
+  enter: "M20 5v10H4m5-5-5 5 5 5",
+  eraser: "m3 13 10-10 8 8-10 10H8l-5-5zM7 9l8 8m-4 4h10",
+  stop: "M5 5h14v14H5z",
   terminal: "m3 5 7 7-7 7m10 0h8",
   expand: "M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5",
   shrink: "M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5",

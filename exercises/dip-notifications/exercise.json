@@ -1,6 +1,10 @@
 {
   "id": "dip-notifications",
   "version": 1,
+  "summary": {
+    "es": "Cambia el canal de envío sin tocar la lógica de los pedidos.",
+    "en": "Switch notification channels without changing the order logic."
+  },
   "title": {
     "es": "Un notificador acoplado",
     "en": "A tightly coupled notifier"

@@ -16,7 +16,7 @@ import {
 
 import { tools, localize, markIssues } from "./editor-tools.js";
 
-const highlight = HighlightStyle.define([
+export const highlight = HighlightStyle.define([
   { tag: tags.keyword, color: "#834295", fontWeight: "600" },
   {
     tag: [tags.function(tags.variableName), tags.function(tags.propertyName)],

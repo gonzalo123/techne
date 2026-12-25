@@ -1,6 +1,10 @@
 {
   "id": "srp-invoice",
   "version": 1,
+  "summary": {
+    "es": "Separa el cálculo, la impresión y el guardado de una factura.",
+    "en": "Separate the logic for calculating, printing and saving an invoice."
+  },
   "title": {
     "es": "La factura que lo hace todo",
     "en": "The invoice that does it all"

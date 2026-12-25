@@ -87,7 +87,7 @@ test("demo entry, responsive layout and return to the saved exercise", async ({
   page,
 }) => {
   await page.route("https://cdn.jsdelivr.net/**", (route) => route.abort());
-  await page.goto("./");
+  await page.goto("./kata.html?kata=string-calculator");
   await expect(page.locator("#runtime")).toHaveClass("ready");
   await page.locator("#tests .cm-content").click();
   await page.keyboard.press("ControlOrMeta+a");

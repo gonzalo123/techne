@@ -1,6 +1,10 @@
 {
   "id": "mars-rover",
   "version": 1,
+  "summary": {
+    "es": "Guía un rover por Marte con una secuencia de órdenes.",
+    "en": "Guide a rover across Mars with a sequence of commands."
+  },
   "title": "Mars Rover",
   "module": "rover",
   "function": "run",

@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://cdn.jsdelivr.net/**", (route) => route.abort());
-  await page.goto("./");
+  await page.goto("./kata.html?kata=string-calculator");
   await expect(page.locator("#run")).toBeEnabled();
 });
 

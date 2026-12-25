@@ -1,7 +1,13 @@
 import { runtimeSources, timeoutMs } from "../config.js";
 
 export class Executor {
-  constructor(onState, limit = timeoutMs, sources = runtimeSources) {
+  constructor(
+    onState,
+    limit = timeoutMs,
+    sources = runtimeSources,
+    { interactive = false } = {},
+  ) {
+    this.interactive = interactive;
     this.onState = onState;
     this.limit = limit;
     this.sources = sources;
@@ -10,7 +16,9 @@ export class Executor {
 
   start() {
     this.onState("loading");
-    const worker = new Worker(new URL("./worker.js", import.meta.url));
+    const url = new URL("./worker.js", import.meta.url);
+    url.search = new URL(import.meta.url).search;
+    const worker = new Worker(url);
     this.worker = worker;
     this.ready = false;
     const fail = (message) => {
@@ -23,8 +31,7 @@ export class Executor {
         this.start();
       } else {
         this.onState("unavailable");
-        this.resolve?.({ error: { kind: "unavailable" } });
-        this.resolve = null;
+        this.settle({ error: { kind: "unavailable" } });
       }
     };
     worker.onerror = (event) => fail(event.message);
@@ -44,7 +51,10 @@ export class Executor {
       () => fail("Initialization timed out"),
       this.source + 1 < this.sources.length ? 12000 : 45000,
     );
-    worker.postMessage({ indexURL: this.sources[this.source] });
+    worker.postMessage({
+      indexURL: this.sources[this.source],
+      interactive: this.interactive,
+    });
   }
 
   run(payload) {
@@ -73,12 +83,26 @@ export class Executor {
     this.ready = false;
   }
 
-  finish(result) {
-    this.dispose();
-    this.resolve(result);
+  settle(result) {
+    clearTimeout(this.timer);
+    this.resolve?.(result);
     this.resolve = null;
     this.payload = null;
-    // Never reuse a Python interpreter after executing a submission.
+  }
+
+  close() {
+    this.dispose();
+    this.settle({ cancelled: true });
+  }
+
+  finish(result) {
+    this.settle(result);
+    // Only the console keeps its interpreter between commands.
+    if (this.interactive && !result.error) {
+      this.onState("ready");
+      return;
+    }
+    this.dispose();
     this.start();
   }
 }

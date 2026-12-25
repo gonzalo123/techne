@@ -37,6 +37,18 @@ export function markdown(text) {
   return fragment;
 }
 
+export function exerciseImage(entry) {
+  const icon =
+    { SRP: "invoice", OCP: "discount", DIP: "mail" }[entry.principle] ??
+    "invoice";
+  return new URL(
+    entry.illustration
+      ? "../../exercises/" + entry.id + "/" + entry.illustration
+      : "../../styles/" + icon + ".svg",
+    import.meta.url,
+  );
+}
+
 export function showStatement(entry, index, solution) {
   const body = document.querySelector("#statement");
   body.replaceChildren();
@@ -52,15 +64,7 @@ export function showStatement(entry, index, solution) {
   );
   const picture = element("img");
   picture.alt = "";
-  const icon =
-    { SRP: "invoice", OCP: "discount", DIP: "mail" }[entry.principle] ??
-    "invoice";
-  picture.src = new URL(
-    entry.illustration
-      ? "../../exercises/" + entry.id + "/" + entry.illustration
-      : "../../styles/" + icon + ".svg",
-    import.meta.url,
-  );
+  picture.src = exerciseImage(entry);
   head.append(title, picture);
   body.append(head);
   const meta = element("div", "", "meta");

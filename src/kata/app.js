@@ -1,6 +1,8 @@
+import { rememberPractice } from "../storage/progress.js";
 import { editorShortcuts } from "../ui/editor-tools.js";
 import { loadKata } from "./repository.js";
 import { Executor } from "../runtime/executor.js";
+import { setupConsole } from "../ui/console.js";
 import { createEditor } from "../ui/editor.js";
 import {
   lang,
@@ -36,14 +38,17 @@ let session,
   runtime = "loading",
   revision = 0;
 const editors = {};
+let repl;
 const executor = new Executor((state) => {
   runtime = state;
   $("#runtime").className = state;
   $("#runtime").textContent = t(state);
 });
 
-function save() {
-  $("#saved span").textContent = t(persist(session) ? "saved" : "unsaved");
+function save(edited = false) {
+  const saved = persist(session);
+  if (saved && edited) rememberPractice("kata", kata.id);
+  $("#saved span").textContent = t(saved ? "saved" : "unsaved");
 }
 
 function initEditors() {
@@ -67,13 +72,14 @@ function initEditors() {
       (code) => {
         timer.firstEdit();
         session[key] = code;
+        if (key === "source") repl.sourceChanged(code);
         editors[key === "tests" ? "source" : "tests"].markIssues();
         revision++;
         if (result && result.status !== "stale" && !busy) {
           result = { status: "stale" };
           renderResult();
         }
-        save();
+        save(true);
       },
       (line, col) => ($("#cursor").textContent = t("cursor", { line, col })),
       filename,
@@ -115,7 +121,7 @@ function note(i) {
   input.setAttribute("aria-label", step.title[lang]);
   input.oninput = () => {
     session.notes[i] = input.value;
-    save();
+    save(true);
   };
   block.append(title, element("p", step.question[lang]), input);
   return block;
@@ -181,6 +187,7 @@ function renderResult() {
 }
 
 function load() {
+  repl.reset();
   revision++;
   const last = session.history.at(-1);
   result =
@@ -202,6 +209,7 @@ async function run() {
   if (!session || busy || $("dialog[open]")) return;
   const submitted = revision;
   timer.firstEdit();
+  repl.results();
   busy = true;
   result = { status: "running" };
   renderResult();
@@ -235,12 +243,13 @@ async function run() {
         (h) => h.step === session.step && h.state === "step",
       )?.source === session.source;
     result.recordedAt = record(session, result);
-    save();
+    save(true);
   }
   renderResult();
 }
 
 function nextStep() {
+  repl.results();
   session.step++;
   session.phase = "red";
   snapshot(session, "step");
@@ -357,6 +366,10 @@ function setupDialogs() {
 
 async function main() {
   await initLanguages();
+  repl = setupConsole(() => ({
+    source: editors.source.code(),
+    filename: kata.module + ".py",
+  }));
   setLanguage(lang);
   const loaded = await loadKata();
   kata = loaded.kata;
@@ -372,7 +385,7 @@ async function main() {
     "// KATA " + String(loaded.index + 1).padStart(2, "0");
   for (const entry of loaded.catalog) {
     const link = element("a", entry.title);
-    link.href = "./?kata=" + encodeURIComponent(entry.id);
+    link.href = "./kata.html?kata=" + encodeURIComponent(entry.id);
     link.setAttribute("aria-current", String(entry.id === kata.id));
     $("#kataLinks").append(link);
   }

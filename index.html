@@ -3,244 +3,144 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>String Calculator · Téchne</title>
+    <script>
+      // Keep bookmarks from before the catalog became the home page.
+      if (new URLSearchParams(location.search).has("kata"))
+        location.replace("./kata.html" + location.search + location.hash);
+    </script>
+    <title>Téchne · Taller de Python</title>
+    <meta
+      name="description"
+      content="Practica Python con katas de TDD y ejercicios de diseño SOLID. Sin registro, sin instalación y sin IA."
+    />
     <link rel="icon" href="./styles/mark.svg" />
     <link rel="stylesheet" href="./styles/tokens.css" />
-    <link rel="stylesheet" href="./styles/layout.css" />
-    <link rel="stylesheet" href="./styles/editor.css" />
-    <link rel="stylesheet" href="./styles/kata.css" />
-    <link rel="stylesheet" href="./styles/achievements.css" />
+    <link rel="stylesheet" href="./styles/home.css?v=terminal" />
   </head>
   <body>
     <header>
-      <div class="brand">
-        <img src="./styles/mark.svg" alt="" />Téchne<span>_</span>
-      </div>
-      <div class="menu">
-        <button id="catalog" aria-expanded="false">
-          <i data-icon="list"></i>Katas<i data-icon="down"></i>
-        </button>
-        <nav id="choices" hidden>
-          <div id="kataLinks"></div>
-          <a href="./demo.html" data-t="demoTitle"></a>
-          <a href="./refactor.html" data-t="legacy"></a>
-          <button id="principles" data-t="principles"></button>
+      <div class="wrap top">
+        <a class="brand" href="./" data-label="home"
+          ><img src="./styles/mark.svg" alt="" />Téchne<span>_</span></a
+        >
+        <nav id="navigation">
+          <a href="#exercises" data-t="exercises">Ejercicios</a>
+          <button id="how" aria-haspopup="dialog" data-t="how">
+            Cómo funciona
+          </button>
+          <button id="why" aria-haspopup="dialog" data-t="why">
+            Manifiesto
+          </button>
         </nav>
-      </div>
-      <a class="demo-link" href="./demo.html"><i data-icon="play"></i>Demo</a>
-      <div class="clock">
-        <button id="toggle"></button><span id="elapsed">00:00:00</span>
-      </div>
-      <button id="session">
-        <i data-icon="coffee"></i><span data-t="session"></span>
-      </button>
-      <button id="history">
-        <i data-icon="history"></i><span data-t="history"></span>
-      </button>
-      <div class="languages">
-        <button data-lang="es" aria-label="Español">ES</button
-        ><button data-lang="en" aria-label="English">EN</button>
+        <div class="languages">
+          <button
+            data-lang="es"
+            lang="es"
+            aria-label="Español"
+            aria-pressed="true"
+          >
+            ES
+          </button>
+          <button data-lang="en" lang="en" aria-label="English">EN</button>
+        </div>
+        <button
+          id="menu"
+          aria-controls="navigation"
+          aria-expanded="false"
+          data-label="menu"
+        >
+          <span></span>
+        </button>
       </div>
     </header>
-    <main>
-      <section class="lesson">
-        <div class="bar tabs">
-          <button id="task" aria-pressed="true">
-            <i data-icon="book"></i><span data-t="statement"></span>
-          </button>
-          <button id="notes" aria-pressed="false">
-            <i data-icon="pencil"></i><span data-t="notes"></span>
-          </button>
+    <main class="wrap">
+      <section class="hero" aria-labelledby="headline">
+        <div class="lead">
+          <div class="overline">
+            <span aria-hidden="true"></span
+            ><b data-t="workshop">Taller de TDD y diseño</b>
+          </div>
+          <h1 id="headline">
+            <span data-t="headline">Practica Python.</span>
+            <em><span data-t="headlineEnd">Entrena tu criterio.</span></em>
+          </h1>
+          <p data-t="pitch">
+            Resuelve ejercicios cortos en el navegador. Escribe tests, mejora tu
+            código y aprende a explicar tus decisiones. A solas o en pareja, sin
+            IA.
+          </p>
+          <div class="actions">
+            <a
+              class="primary"
+              id="start"
+              href="./kata.html?kata=string-calculator"
+              ><span data-t="begin">Empezar a practicar</span
+              ><i data-icon="arrow"></i
+            ></a>
+            <a id="demo" class="secondary" href="./demo.html"
+              ><i data-icon="play"></i><span data-t="watch">Ver demo</span></a
+            >
+          </div>
         </div>
-        <article id="statement">
-          <div class="heading">
-            <div>
-              <div class="eyebrow">// KATA 01</div>
-              <h1>String Calculator</h1>
-            </div>
-            <img src="./styles/calculator.svg" alt="" />
-          </div>
-          <div class="progress">
-            <b id="progressLabel"></b>
-            <div id="segments"></div>
-          </div>
-          <div id="brief"></div>
-          <details id="hint">
-            <summary>
-              <i data-icon="bulb"></i><span data-t="hint"></span>
-            </summary>
-            <div></div>
-          </details>
-          <p id="constraint" hidden></p>
-          <button
-            id="achievements"
-            aria-haspopup="dialog"
-            aria-controls="achievementsDialog"
-          >
-            <img src="./styles/trophy.svg" alt="" />
-            <span aria-live="polite" aria-atomic="true">
-              <span id="achievementCount"></span>
-              <strong id="achievementTitle"></strong>
-              <span id="achievementGoal"></span>
-            </span>
-            <i data-icon="right"></i>
-          </button>
-          <section class="discussion" hidden>
-            <h3 data-t="think"></h3>
-            <p id="question"></p>
-            <button id="write">
-              <i data-icon="pencil"></i><span data-t="write"></span>
-            </button>
-          </section>
-          <button id="advance"></button>
-        </article>
-        <article id="notebook" hidden></article>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 220 144" shape-rendering="crispEdges">
+            <use href="./styles/workshop.svg?v=terminal#desk"></use>
+            <use class="prompt" href="./styles/workshop.svg?v=terminal#prompt"></use>
+          </svg>
+        </div>
       </section>
-      <div
-        class="divider"
-        id="vertical"
-        role="separator"
-        aria-orientation="vertical"
-        tabindex="0"
-        data-label="resizeLesson"
-      ></div>
-      <section class="workspace">
-        <div class="bar cycle">
-          <ol id="phases">
-            <li class="red" data-t="red"></li>
-            <li class="green" data-t="green"></li>
-            <li class="refactor" data-t="refactor"></li>
-          </ol>
-          <button class="primary" id="run" disabled>
-            <i data-icon="play"></i><span data-t="runTests"></span
-            ><kbd>Ctrl ↵</kbd>
-          </button>
-        </div>
-        <div id="files">
-          <section class="file" id="testsFile">
-            <div class="filebar">
-              <i data-icon="functional"></i><span></span
-              ><button class="find-code" data-label="findCode">
-                <i data-icon="search"></i></button
-              ><button class="zoom" data-label="zoom">
-                <i data-icon="expand"></i>
-              </button>
-            </div>
-            <div class="code-editor" id="tests"></div>
-          </section>
-          <section class="file" id="sourceFile">
-            <div class="filebar">
-              <i data-icon="file"></i><span></span
-              ><button class="find-code" data-label="findCode">
-                <i data-icon="search"></i></button
-              ><button class="zoom" data-label="zoom">
-                <i data-icon="expand"></i>
-              </button>
-            </div>
-            <div class="code-editor" id="source"></div>
-          </section>
-        </div>
-        <div
-          class="divider"
-          id="horizontal"
-          role="separator"
-          aria-orientation="horizontal"
-          tabindex="0"
-          data-label="resizeOutput"
-        ></div>
-        <section id="console">
-          <div class="bar results">
-            <h2><i data-icon="terminal"></i><span data-t="results"></span></h2>
-            <span id="summary"></span
-            ><button id="expand" data-label="expand">
-              <i data-icon="expand"></i>
+      <section id="exercises" aria-labelledby="browse">
+        <div class="section-head">
+          <h2 id="browse" data-t="choose">Elige un ejercicio</h2>
+          <div class="filters" role="group" aria-labelledby="browse">
+            <button data-filter="all" aria-pressed="true" data-t="all">
+              Todos
+            </button>
+            <button data-filter="kata" aria-pressed="false" data-t="katas">
+              Katas TDD
+            </button>
+            <button
+              data-filter="exercise"
+              aria-pressed="false"
+              data-t="refactoring"
+            >
+              Refactorización
             </button>
           </div>
-          <div id="feedback" aria-live="polite"></div>
-        </section>
+        </div>
+        <div id="library" aria-live="polite"></div>
       </section>
     </main>
-    <footer>
-      <span id="runtime"></span>
-      <span id="saved"><i data-icon="save"></i><span></span></span>
-      <span id="turnTime"></span><span id="cursor"></span>
-      <button id="help">
-        <i data-icon="keys"></i><span data-t="shortcuts"></span>
-      </button>
+    <footer class="wrap">
+      <span>
+        <i data-icon="coffee"></i>
+        <span data-t="madeFor">Hecho por gonzalo123 para los Katayunos</span>
+      </span>
+      <div class="author-links">
+        <a href="https://github.com/gonzalo123/techne" target="_blank" rel="noopener noreferrer">
+          GitHub<i data-icon="arrow"></i>
+        </a>
+        <a href="https://gonzalo123.com" target="_blank" rel="noopener noreferrer">
+          Blog<i data-icon="arrow"></i>
+        </a>
+        <a href="https://x.com/gonzalo123" target="_blank" rel="noopener noreferrer">
+          X<i data-icon="arrow"></i>
+        </a>
+      </div>
+      <span
+        ><i data-icon="save"></i
+        ><span data-t="localOnly"
+          >Tu progreso se guarda en este navegador</span
+        ></span
+      >
     </footer>
-    <aside id="swap" hidden role="status">
-      <span data-t="swap"></span
-      ><button data-t="swapped" class="secondary"></button>
-    </aside>
-    <dialog id="settings">
-      <div class="dialogHead">
-        <h2 data-t="session"></h2>
-        <button data-close>×</button>
+    <dialog aria-labelledby="heading" id="info">
+      <div class="dialog-top">
+        <h2 id="heading"></h2>
+        <button data-label="close" id="close">×</button>
       </div>
-      <p data-t="sessionInfo"></p>
-      <label
-        ><span data-t="turn"></span
-        ><input id="minutes" type="number" step="1" min="0" max="180" required
-      /></label>
-      <label
-        ><span data-t="restriction"></span><input id="rule" maxlength="160"
-      /></label>
-      <button id="apply" class="primary" data-t="apply"></button>
-      <div class="tools">
-        <button data-export data-t="export"></button
-        ><button id="import" data-t="import"></button>
-        <input id="upload" type="file" accept=".json,application/json" hidden />
-        <button id="restart" data-t="restart"></button>
-      </div>
-      <p id="importError" role="alert"></p>
+      <div id="guide"></div>
     </dialog>
-    <dialog id="achievementsDialog" aria-labelledby="achievementHeading">
-      <div class="dialogHead">
-        <h2 id="achievementHeading" data-t="achievements"></h2>
-        <b></b>
-        <button data-close>×</button>
-      </div>
-      <ol></ol>
-      <p data-t="evidenceHelp"></p>
-    </dialog>
-    <dialog id="historyDialog">
-      <div class="dialogHead">
-        <h2 data-t="history"></h2>
-        <button data-export data-t="export"></button
-        ><button data-close>×</button>
-      </div>
-      <div class="versions">
-        <nav></nav>
-        <section>
-          <div class="compareBar">
-            <label
-              ><span data-t="compare"></span>
-              <select></select></label
-            ><button id="restore" class="secondary" data-t="restore"></button>
-          </div>
-          <div class="comparison"></div>
-        </section>
-      </div>
-    </dialog>
-    <dialog id="retro">
-      <div class="dialogHead">
-        <h2 data-t="retro"></h2>
-        <button data-close>×</button>
-      </div>
-      <div id="review"></div>
-      <div class="tools">
-        <button id="retroAchievements"></button>
-        <button id="versions" data-t="history"></button
-        ><button id="continue" class="primary"></button>
-      </div>
-    </dialog>
-    <dialog id="info">
-      <div class="dialogHead">
-        <h2></h2>
-        <button data-close>×</button>
-      </div>
-      <div id="infoBody"></div>
-    </dialog>
-    <script type="module" src="./src/kata/app.js"></script>
+    <script type="module" src="./src/home.js?v=terminal"></script>
   </body>
 </html>

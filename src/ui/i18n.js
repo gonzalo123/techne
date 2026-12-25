@@ -8,6 +8,7 @@ export async function initLanguages() {
     ["es", "en"].map(async (code) => {
       const response = await fetch(
         new URL("../../locales/" + code + ".json", import.meta.url),
+        { cache: "no-cache" },
       );
       strings[code] = await response.json();
     }),

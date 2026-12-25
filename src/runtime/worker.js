@@ -1,8 +1,8 @@
 // A classic worker allows Pyodide to load its WebAssembly glue with importScripts.
 self.onmessage = async ({ data }) => {
   try {
-    const { initialize } = await import("./pyodide.js");
-    const evaluate = await initialize(data.indexURL);
+    const { initialize } = await import("./pyodide.js" + self.location.search);
+    const evaluate = await initialize(data.indexURL, data.interactive);
     self.onmessage = ({ data }) => {
       try {
         // A timeline jump can replay several fixed demo scenes in one worker.

@@ -5,19 +5,23 @@ async function readFile(file) {
   return res.text();
 }
 
+export async function catalog() {
+  const ids = JSON.parse(await readFile("catalog.json"));
+  return Promise.all(
+    ids.map(async (id) => JSON.parse(await readFile(id + "/kata.json"))),
+  );
+}
+
 export async function loadKata(
   selected = new URL(location.href).searchParams.get("kata"),
 ) {
-  const ids = JSON.parse(await readFile("catalog.json"));
-  const catalog = await Promise.all(
-    ids.map(async (id) => JSON.parse(await readFile(id + "/kata.json"))),
-  );
+  const catalogEntries = await catalog();
   const index = Math.max(
     0,
-    catalog.findIndex((k) => k.id === selected),
+    catalogEntries.findIndex((k) => k.id === selected),
   );
-  const kata = catalog[index];
+  const kata = catalogEntries[index];
   // Contracts come only from the published catalog. Never take code from a session export.
-  const contract = await readFile(ids[index] + "/contract.py");
-  return { catalog, index, kata, contract };
+  const contract = await readFile(kata.id + "/contract.py");
+  return { catalog: catalogEntries, index, kata, contract };
 }

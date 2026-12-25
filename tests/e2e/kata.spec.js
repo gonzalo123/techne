@@ -22,7 +22,7 @@ async function run(page, expected) {
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://cdn.jsdelivr.net/**", (route) => route.abort());
-  await page.goto("./");
+  await page.goto("./kata.html?kata=string-calculator");
   await expect(page.locator("#runtime")).toHaveClass("ready");
 });
 
@@ -195,7 +195,7 @@ test("refactoring exercises remain available from the kata menu", async ({
   await page.click('a[href="./refactor.html"]');
   await expect(page.locator("h1")).toHaveText("La factura que lo hace todo");
   await page.click(".brand");
-  await expect(page.locator("h1")).toHaveText("String Calculator");
+  await expect(page.locator("#library")).toContainText("String Calculator");
 });
 
 test("milestones open the exact change, survive reload and belong to this session", async ({

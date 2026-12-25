@@ -1,10 +1,12 @@
 # Añadir una kata progresiva
 
-1. Copia `katas/string-calculator/` y añade el nuevo identificador a `katas/catalog.json`. La primera entrada se abre por defecto. También puedes abrir `?kata=tu-identificador`.
+1. Copia `katas/string-calculator/` y añade el nuevo identificador a `katas/catalog.json`. La primera entrada se ofrece en la primera visita. Puedes abrir `kata.html?kata=tu-identificador`.
 2. En `kata.json` define `id`, `version`, `title`, `module`, `function` y las plantillas Python de `source` y `tests`. Usa un nombre de módulo libre que no oculte una biblioteca de Python. Incrementa la versión al cambiar el contrato de la sesión.
 3. Para cada paso escribe el título, requisito, pista y pregunta en español e inglés. Añade un ejemplo y marca `pause` si conviene una parada para discutir. El último paso abre la retrospectiva completa.
 4. Define en `contract.py` una colección `EXAMPLES` con un grupo de valores por paso. El motor actual espera una función pública de un argumento. Usa datos serializables en JSON. Implementa `reference(value)` y `mutant(index)`. La segunda devuelve una función que falla solo para la familia de entradas indicada. Las dos deben ser deterministas y ejecutables con la biblioteca estándar de Pyodide.
 5. Comprueba en pytest que el fallo de cada mutante se limita a su requisito. Añade un ciclo de ejemplo y revisa cómo se lee el primer rojo. Las pruebas de navegador del catálogo original suponen que String Calculator es la primera kata.
+
+La portada se genera desde los dos catálogos. En `kata.json` o `exercise.json` puedes añadir `summary.es` y `summary.en` con una descripción breve de lo que se practica. Si omites el resumen, se muestra el título del primer paso o el principio de diseño.
 
 Si entregas un primer test listo para ejecutar, puedes personalizar el mensaje inicial con `intro.es` e `intro.en`. Cada paso admite un campo `test` opcional con código Python que aparece al desplegar la pista. En [Mars Rover](katas/mars-rover/kata.json) puedes ver ambos usos. El campo opcional `illustration` indica el nombre de un SVG en la carpeta de la kata.
 
@@ -63,7 +65,7 @@ El taller contrasta la suite con una referencia y con una variante defectuosa po
 
 ### Ejercicios de refactorización
 
-En **Katas → Refactorización · SOLID** se conservan los tres ejercicios originales con sus propias soluciones, pruebas de diseño y borradores. El logotipo de Téchne vuelve a la kata.
+En **Katas → Refactorización · SOLID** se conservan los tres ejercicios originales con sus propias soluciones, pruebas de diseño y borradores. El logotipo de Téchne vuelve a la portada.
 
 
 | Ejercicio | Comportamiento que se conserva | Prueba de diseño |

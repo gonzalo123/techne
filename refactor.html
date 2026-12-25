@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="./styles/layout.css" />
     <link rel="stylesheet" href="./styles/components.css" />
     <link rel="stylesheet" href="./styles/editor.css" />
+    <link rel="stylesheet" href="./styles/console.css" />
   </head>
   <body>
     <header>
@@ -16,7 +17,7 @@
         class="brand"
         href="./"
         style="text-decoration: none; color: inherit"
-        aria-label="String Calculator"
+        data-label="home"
       >
         <img src="./styles/mark.svg" alt="" />Téchne<span>_</span>
       </a>
@@ -86,13 +87,20 @@
         ></div>
         <section id="console">
           <div class="bar results">
-            <h2><i data-icon="terminal"></i><span data-t="results"></span></h2>
+            <div id="consoleTabs" role="tablist">
+              <button id="resultsTab" role="tab" aria-controls="feedback" aria-selected="true">
+                <i data-icon="functional"></i><span data-t="results">Resultados</span>
+              </button>
+              <button id="replTab" role="tab" aria-controls="repl" aria-selected="false" tabindex="-1" disabled>
+                <i data-icon="terminal"></i><span data-t="repl">Consola Python</span>
+              </button>
+            </div>
             <span id="timing"></span>
             <button id="expand" data-label="expand">
               <i data-icon="expand"></i>
             </button>
           </div>
-          <div id="feedback" aria-live="polite"></div>
+          <div id="feedback" role="tabpanel" aria-labelledby="resultsTab" aria-live="polite"></div>
         </section>
       </section>
     </main>
@@ -114,6 +122,19 @@
         </div>
       </form>
     </dialog>
-    <script type="module" src="./src/app.js"></script>
+    <!-- Keep the practice entry point and its changed dependencies on the same release. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "./src/ui/console.js": "./src/ui/console.js?v=console-1",
+          "./src/ui/editor.js": "./src/ui/editor.js?v=console-1",
+          "./src/ui/icons.js": "./src/ui/icons.js?v=console-1",
+          "./src/ui/i18n.js": "./src/ui/i18n.js?v=console-1",
+          "./src/storage/progress.js": "./src/storage/progress.js?v=console-1",
+          "./src/runtime/executor.js": "./src/runtime/executor.js?v=console-1"
+        }
+      }
+    </script>
+    <script type="module" src="./src/app.js?v=console-1"></script>
   </body>
 </html>

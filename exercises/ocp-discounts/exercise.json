@@ -1,6 +1,10 @@
 {
   "id": "ocp-discounts",
   "version": 1,
+  "summary": {
+    "es": "Añade nuevas políticas de descuento sin cambiar la calculadora.",
+    "en": "Add new discount policies without changing the calculator."
+  },
   "title": {
     "es": "Descuentos extensibles",
     "en": "Extensible discounts"

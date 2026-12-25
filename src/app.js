@@ -2,6 +2,7 @@ import { editorShortcuts } from "./ui/editor-tools.js";
 import { catalog, loadExercise } from "./exercises/repository.js";
 import { read, save, saveDraft, progress } from "./storage/progress.js";
 import { Executor } from "./runtime/executor.js";
+import { setupConsole } from "./ui/console.js";
 import { createEditor } from "./ui/editor.js";
 import { lang, translate as t, initLanguages, setLanguage } from "./ui/i18n.js";
 import { element, showStatement } from "./ui/exercise.js";
@@ -23,6 +24,7 @@ let status = "loading",
   saved = true,
   position = { line: 1, col: 1 },
   started;
+let repl;
 const executor = new Executor((state) => {
   status = state;
   if (state === "running") started = performance.now();
@@ -38,6 +40,7 @@ function renderStatus() {
 }
 
 function updateCode(code) {
+  repl.sourceChanged(code);
   saved = saveDraft(entry, code);
   if (result && result.status !== "stale" && !busy) {
     result = { status: "stale" };
@@ -45,10 +48,7 @@ function updateCode(code) {
   }
   renderStatus();
 }
-const editor = createEditor($("#editor"), updateCode, (line, col) => {
-  position = { line, col };
-  renderStatus();
-});
+let editor;
 
 function goTo(line) {
   if ($(".expanded")) $("#expand").click();
@@ -86,6 +86,7 @@ async function select(index) {
     return;
   }
   if (token !== selection) return;
+  repl.reset();
   current = index;
   const url = new URL(location.href);
   if (url.searchParams.has("exercise")) {
@@ -97,6 +98,11 @@ async function select(index) {
   result = null;
   if ($(".expanded")) $("#expand").click();
   saved = save("current", entry.id);
+  editor ??= createEditor($("#editor"), updateCode, (line, col) => {
+    position = { line, col };
+    renderStatus();
+  });
+
   editor.load(progress(entry).code ?? entry.starter);
   $("#filename").textContent =
     (entry.id.split("-").slice(1).join("_") || entry.id) + ".py";
@@ -107,6 +113,7 @@ async function select(index) {
 
 async function run() {
   if (busy || !entry || $("#modal").open) return;
+  repl.results();
   busy = true;
   $("#run").disabled = true;
   const submitted = entry;
@@ -162,6 +169,7 @@ function dialog(reset) {
   modal.onclose = () => {
     if (reset && modal.returnValue === "ok") {
       result = null;
+      repl.reset();
       editor.load(entry.starter);
       updateCode(entry.starter);
       renderFeedback(null, goTo);
@@ -172,6 +180,10 @@ function dialog(reset) {
 
 async function main() {
   await initLanguages();
+  repl = setupConsole(() => ({
+    source: editor.code(),
+    filename: $("#filename").textContent,
+  }));
   setLanguage(lang);
   initLayout();
   for (const i of document.querySelectorAll("[data-icon]"))

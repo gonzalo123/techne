@@ -1,6 +1,10 @@
 {
   "id": "string-calculator",
   "version": 1,
+  "summary": {
+    "es": "Suma números en una cadena y descubre cómo un test cambia el diseño.",
+    "en": "Add numbers in a string and see how a test shapes the design."
+  },
   "module": "calculator",
   "function": "add",
   "title": "String Calculator",

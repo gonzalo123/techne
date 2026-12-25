@@ -1,6 +1,10 @@
 {
   "id": "ocp-katayuno",
   "version": 1,
+  "summary": {
+    "es": "Usa el patrón Observer para anunciar cada nueva llegada.",
+    "en": "Use the Observer pattern to announce each arrival."
+  },
   "title": { "es": "Avisos del Katayuno", "en": "Katayuno notifications" },
   "principle": "OCP",
   "illustration": "coffee.svg",
