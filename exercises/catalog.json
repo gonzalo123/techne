@@ -3,6 +3,9 @@
     "srp-invoice",
     "ocp-discounts",
     "dip-notifications",
-    "ocp-katayuno"
+    "ocp-katayuno",
+    "cqs-inbox",
+    "lsp-prices",
+    "isp-devices"
   ]
 }

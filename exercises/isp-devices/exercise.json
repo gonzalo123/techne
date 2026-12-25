@@ -1,0 +1,45 @@
+{
+  "id": "isp-devices",
+  "version": 1,
+  "summary": {
+    "es": "Evita que una impresora tenga que implementar un método para escanear.",
+    "en": "Let a printer implement just the operation it supports."
+  },
+  "title": {
+    "es": "La impresora que no escanea",
+    "en": "A printer that can’t scan"
+  },
+  "principle": "ISP",
+  "illustration": "devices.svg",
+  "difficulty": "intermediate",
+  "estimatedMinutes": 15,
+  "statement": {
+    "es": "statement.es.md",
+    "en": "statement.en.md"
+  },
+  "starter": "starter.py",
+  "tests": "tests.py",
+  "rules": [],
+  "solution": {
+    "code": "solution.py",
+    "explanation": {
+      "es": "explanation.es.md",
+      "en": "explanation.en.md"
+    }
+  },
+  "variants": {
+    "starter": {
+      "functional": true,
+      "design": false
+    },
+    "solution": {
+      "functional": true,
+      "design": true
+    },
+    "cheating": {
+      "code": "cheating.py",
+      "functional": true,
+      "design": false
+    }
+  }
+}

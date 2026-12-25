@@ -122,13 +122,17 @@ El taller contrasta la suite con una referencia y con una variante defectuosa po
 
 En la portada selecciona **Refactorización** y elige una práctica. **Ver tests funcionales** muestra las pruebas que protegen el comportamiento actual. Cada ejecución comprueba también el diseño con casos adicionales. El logotipo de Téchne vuelve a la portada.
 
-
 | Ejercicio | Comportamiento que se conserva | Prueba de diseño |
 | --- | --- | --- |
 | SRP · La factura que lo hace todo | Subtotal, IVA y registro de la factura | Sustituye la impresora y el almacén |
 | OCP · Descuentos extensibles | Precios normales y premium | Inyecta un cliente con otra política |
 | DIP · Un notificador acoplado | Confirmación por correo | Inyecta un buzón y comprueba la llamada y su resultado |
 | OCP · [Avisos del Katayuno](http://127.0.0.1:8273/refactor.html?exercise=ocp-katayuno) | Lista y contador de asistentes | Suscribe un observador desconocido y verifica el orden de los avisos |
+| CQS · [El aviso que desaparece](http://127.0.0.1:8273/refactor.html?exercise=cqs-inbox) | Leer y descartar en orden | Lee dos veces y descarta sin leer |
+| LSP · [¿Gratis o sin precio?](http://127.0.0.1:8273/refactor.html?exercise=lsp-prices) | Consultar un precio conocido | Sustituye el catálogo al consultar un producto gratuito y otro desconocido |
+| ISP · [La impresora que no escanea](http://127.0.0.1:8273/refactor.html?exercise=isp-devices) | Imprimir etiquetas y escanear documentos | Crea dispositivos que solo implementan una operación |
+
+Para una ronda corta, elige uno de los tres últimos ejercicios. Antes de ejecutar, cada persona predice el resultado de **Haz la prueba**. Comprobadlo en la consola y escribid allí un `assert` que falle con el código inicial. Tras refactorizar, pulsad **Actualizar copia**, cread una instancia nueva y repetid el mismo `assert`. Comparad qué detecta vuestro ejemplo con lo que cubren los tests visibles.
 
 Pulsa **Ejecutar** o usa **Ctrl + Enter** o **⌘ + Enter**. Los enlaces de línea en los resultados llevan al editor. La pestaña **Solución** muestra la referencia sin sobrescribir el borrador. Puedes arrastrar los separadores en escritorio, moverlos con las flechas o hacer doble clic para recuperar su tamaño inicial.
 

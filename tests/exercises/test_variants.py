@@ -99,3 +99,27 @@ def test_room_must_accept_an_unknown_subscriber_even_without_type_checks():
     assert not result["design"]["findings"]
     failed = {c["id"] for c in result["design"]["checks"] if not c["passed"]}
     assert "design_new_observer" in failed
+
+
+@pytest.mark.parametrize(
+    ("slug", "starter_failure", "cheating_failure"),
+    [
+        ("cqs-inbox", "design_repeat_preview", "design_command_result"),
+        ("lsp-prices", "design_missing", "design_free"),
+        ("isp-devices", "design_printer_only", "design_unused_operations"),
+    ],
+)
+def test_one_design_decision_at_a_time(slug, starter_failure, cheating_failure):
+    assert slug in IDS
+    folder = ROOT / slug
+    entry = json.loads((folder / "exercise.json").read_text())
+    for name, failure in [("starter", starter_failure), ("cheating", cheating_failure)]:
+        result = evaluate(
+            (folder / f"{name}.py").read_text(),
+            (folder / entry["tests"]).read_text(),
+            entry["rules"],
+        )
+        assert result["functional"]["passed"]
+        checks = result["design"]["checks"]
+        assert failure in {c["id"] for c in checks if not c["passed"]}
+        assert all(c["label"]["en"] != c["label"]["es"] for c in checks)

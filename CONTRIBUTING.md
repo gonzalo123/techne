@@ -20,6 +20,10 @@ Copia [Avisos del Katayuno](exercises/ocp-katayuno/) y registra el nuevo identif
 
 Ejecuta `python3 -m pytest -q tests/exercises` para comprobar las variantes inicial, correcta y tramposa. Puedes abrir el ejercicio con `refactor.html?exercise=tu-identificador`.
 
+Acota el ejercicio a una decisión. Si puedes comprobarla mediante pruebas de comportamiento, declara `"rules": []` e incluye las funciones `design_*` en `tests.py`. El evaluador requiere al menos una regla o una prueba de diseño para dar el ejercicio por resuelto. [El aviso que desaparece](exercises/cqs-inbox/) muestra cómo plantear una predicción, comprobarla en la consola y cerrar con una pregunta para la pareja.
+
+Para introducir una sigla nueva, añade su significado a `locales/es.json` y `locales/en.json` con la misma clave que uses en `principle`.
+
 La aplicación carga el contrato de la carpeta publicada. Los JSON de sesiones no pueden sustituirlo. Como los contratos y las variantes de ejercicio son código ejecutable, revisa cualquier PR antes de ejecutar sus pruebas en tu equipo.
 
 ## Comprobar la propuesta

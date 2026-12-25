@@ -74,3 +74,15 @@ class Amount:
 value = Amount(42).number
 """
     assert evaluate(source, TESTS, [])["functional"]["passed"]
+
+
+def test_design_can_be_assessed_by_behaviour_alone_but_needs_evidence():
+    source = "value = 42\ndef extend(x): return x*2"
+    result = evaluate(source, TESTS, [])
+    assert result["design"]["passed"]
+    assert not result["design"]["static_checked"]
+    no_design_checks = evaluate(
+        source, "def test_value(app): assert app.value == 42", []
+    )
+    assert no_design_checks["functional"]["passed"]
+    assert not no_design_checks["design"]["passed"]

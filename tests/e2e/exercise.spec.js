@@ -70,3 +70,29 @@ test("Katayuno exposes the functional tests while reserving the unknown observer
     "functional tests",
   );
 });
+
+test("focused exercises explain a single design failure in both languages", async ({
+  page,
+}) => {
+  for (const [id, label, es, en] of [
+    ["cqs-inbox", "CQS", "Consultar dos veces", "Previewing twice"],
+    ["lsp-prices", "LSP", "Un código desconocido", "An unknown code"],
+    ["isp-devices", "ISP", "Solo imprimir", "Printing alone"],
+  ]) {
+    await page.goto("./refactor.html?exercise=" + id);
+    await expect(page.locator(".meta .tag")).toHaveText(label);
+    await page.click("[data-lang=es]");
+    await page.click("#statement summary");
+    await expect(page.locator("#statement pre")).toContainText("def test_");
+    await expect(page.locator("#statement pre")).not.toContainText(
+      "def design_",
+    );
+    await page.click("#run");
+    const design = page.locator(".category").last();
+    await expect(design.locator(".problem")).toContainText([es]);
+    await expect(design).not.toContainText("Se cumplen las reglas");
+    await page.click("[data-lang=en]");
+    await expect(design.locator(".problem")).toContainText([en]);
+    await expect(page.locator("#statement")).toContainText("Try it");
+  }
+});

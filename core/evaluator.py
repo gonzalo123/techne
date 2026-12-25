@@ -23,6 +23,7 @@ def evaluate(source: str, tests: str, rules: list[dict]) -> dict:
         }
         return result
 
+    design["static_checked"] = bool(rules)
     design["findings"] = [asdict(item) for item in check_rules(tree, rules)]
     output = Output()
     with redirect_stdout(output), redirect_stderr(output):
@@ -38,8 +39,10 @@ def evaluate(source: str, tests: str, rules: list[dict]) -> dict:
             functional["passed"] = bool(functional["checks"]) and all(
                 item["passed"] for item in functional["checks"]
             )
-            design["passed"] = not design["findings"] and all(
-                item["passed"] for item in design["checks"]
+            design["passed"] = (
+                bool(rules or design["checks"])
+                and not design["findings"]
+                and all(item["passed"] for item in design["checks"])
             )
     result["output"] = output.getvalue()
     return result

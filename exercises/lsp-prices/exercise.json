@@ -1,0 +1,45 @@
+{
+  "id": "lsp-prices",
+  "version": 1,
+  "summary": {
+    "es": "Cambia el catálogo sin alterar lo que ve el cliente cuando falta un precio.",
+    "en": "Swap catalogues without changing what the customer sees when a price is missing."
+  },
+  "title": {
+    "es": "¿Gratis o sin precio?",
+    "en": "Free or missing?"
+  },
+  "principle": "LSP",
+  "illustration": "prices.svg",
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "statement": {
+    "es": "statement.es.md",
+    "en": "statement.en.md"
+  },
+  "starter": "starter.py",
+  "tests": "tests.py",
+  "rules": [],
+  "solution": {
+    "code": "solution.py",
+    "explanation": {
+      "es": "explanation.es.md",
+      "en": "explanation.en.md"
+    }
+  },
+  "variants": {
+    "starter": {
+      "functional": true,
+      "design": false
+    },
+    "solution": {
+      "functional": true,
+      "design": true
+    },
+    "cheating": {
+      "code": "cheating.py",
+      "functional": true,
+      "design": false
+    }
+  }
+}

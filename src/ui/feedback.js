@@ -49,7 +49,8 @@ export function renderFeedback(result, goTo) {
         node.append(body);
         section.append(node);
       }
-      if (group.findings?.length === 0) row(true, t("staticPassed"));
+      if (group.static_checked && !group.findings.length)
+        row(true, t("staticPassed"));
       for (const issue of group.findings ?? [])
         row(false, t(issue.rule, issue.params), issue.line);
       for (const check of group.checks)

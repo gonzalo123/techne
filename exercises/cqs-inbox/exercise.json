@@ -1,0 +1,45 @@
+{
+  "id": "cqs-inbox",
+  "version": 1,
+  "summary": {
+    "es": "Separa la consulta de un aviso de la acción de descartarlo.",
+    "en": "Separate reading a notice from dismissing it."
+  },
+  "title": {
+    "es": "El aviso que desaparece",
+    "en": "The vanishing notice"
+  },
+  "principle": "CQS",
+  "illustration": "inbox.svg",
+  "difficulty": "beginner",
+  "estimatedMinutes": 10,
+  "statement": {
+    "es": "statement.es.md",
+    "en": "statement.en.md"
+  },
+  "starter": "starter.py",
+  "tests": "tests.py",
+  "rules": [],
+  "solution": {
+    "code": "solution.py",
+    "explanation": {
+      "es": "explanation.es.md",
+      "en": "explanation.en.md"
+    }
+  },
+  "variants": {
+    "starter": {
+      "functional": true,
+      "design": false
+    },
+    "solution": {
+      "functional": true,
+      "design": true
+    },
+    "cheating": {
+      "code": "cheating.py",
+      "functional": true,
+      "design": false
+    }
+  }
+}
