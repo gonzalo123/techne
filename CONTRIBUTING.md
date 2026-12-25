@@ -1,4 +1,8 @@
-# Añadir una kata progresiva
+# Contribuir a Téchne
+
+Puedes proponer una kata de TDD o un ejercicio de refactorización mediante una pull request. Para probarlo en tu equipo, sigue la [guía de ejecución local](GUIDE.es.md#abrir-en-local).
+
+## Añadir una kata progresiva
 
 1. Copia `katas/string-calculator/` y añade el nuevo identificador a `katas/catalog.json`. La primera entrada se ofrece en la primera visita. Puedes abrir `kata.html?kata=tu-identificador`.
 2. En `kata.json` define `id`, `version`, `title`, `module`, `function` y las plantillas Python de `source` y `tests`. Usa un nombre de módulo libre que no oculte una biblioteca de Python. Incrementa la versión al cambiar el contrato de la sesión.
@@ -18,112 +22,8 @@ Ejecuta `python3 -m pytest -q tests/exercises` para comprobar las variantes inic
 
 La aplicación carga el contrato de la carpeta publicada. Los JSON de sesiones no pueden sustituirlo. Como los contratos y las variantes de ejercicio son código ejecutable, revisa cualquier PR antes de ejecutar sus pruebas en tu equipo.
 
-# Téchne
+## Comprobar la propuesta
 
-Taller de TDD y diseño emergente para practicar sin IA, a solas o en un Katayuno. En español e inglés. Todo se ejecuta en el navegador.
+Sigue la [guía de pruebas](GUIDE.es.md#pruebas) para instalar las dependencias y ejecutar las suites de Python y Playwright. Prueba también el ejercicio en español e inglés.
 
-[Manifiesto](docs/MANIFIESTO.md) · [Guía para facilitar un Katayuno](docs/KATAYUNO.md) · [Añadir una kata](CONTRIBUTING.md)
-
-![String Calculator con editores de tests y producción](docs/string-calculator.png)
-
-## Abrir en local
-
-### Desde VS Code
-
-Abre la carpeta raíz con las extensiones **Python** y **Python Debugger** de Microsoft. Pulsa **F5** para iniciar [Téchne · Servidor local](.vscode/launch.json) en la terminal integrada. El navegador no se abre automáticamente.
-
-Abre [http://127.0.0.1:8273/](http://127.0.0.1:8273/) en el navegador que prefieras. Para detener el servidor, pulsa **Mayús + F5**.
-
-### Desde la terminal
-
-Desde la raíz del proyecto, ejecuta este comando con Python 3.
-
-```sh
-python3 -m http.server 8273 --bind 127.0.0.1
-```
-
-Abre [127.0.0.1:8273](http://127.0.0.1:8273/). El servidor solo entrega archivos. Los módulos ES y el worker necesitan HTTP o HTTPS, así que abrir `index.html` con `file://` no funciona.
-
-La aplicación está lista para servir. Incluye CodeMirror 6, las fuentes IBM Plex y una copia de Pyodide. Node y npm solo se utilizan para las pruebas de navegador y el mantenimiento de dependencias.
-
-## Practicar con String Calculator
-
-1. Empieza en `test_calculator.py`. Sustituye el primer `pass` por `assert add("") == 0` y pulsa **Ctrl + Enter** o **⌘ + Enter**. Antes de cambiar la producción, explica el fallo.
-2. En `calculator.py` prueba `return 0` dentro de `add`. Ejecuta otra vez. Ese primer verde basta. Puedes refactorizar o revelar el siguiente requisito.
-3. Añade un test por cada comportamiento que descubras. El taller propone seis incrementos y conserva ambos archivos. Si un ejemplo nace verde, estudia por qué. Si prefieres discutir un cambio antes de resolverlo, puedes revelar el siguiente paso con confirmación.
-4. Abre **Historial** para seleccionar una versión, compararla con otra y recuperar el código de ambas pestañas. El historial conserva cada ejecución distinta y las recuperaciones. Las notas corresponden a cada paso. Al recuperar una versión se conservan las notas y el resto del historial.
-5. En **Sesión** puedes elegir un turno de pareja, anotar una restricción voluntaria, exportar o importar JSON e iniciar otra sesión. El reloj comienza con la primera edición o ejecución y se puede pausar. Al recargar se conserva el tiempo acumulado.
-6. Los pasos 2, 4 y 6 ofrecen una retrospectiva. Las preguntas y métricas sirven para debatir. Puedes abrir el **Cuaderno** en cualquier momento.
-
-El borrador se guarda en el navegador. Exporta una copia antes de cambiar de equipo, importar otra sesión o empezar de nuevo. Los JSON incluyen código y notas. Solo se importa una sesión de la misma kata y versión, de hasta 3 MB. La importación no ejecuta el código. Revisa los archivos antes de ejecutarlos. Una sesión muy larga puede agotar la cuota de almacenamiento local.
-
-### Qué significa un rojo
-
-`core/kata.py` carga un módulo con tu código y ejecuta las funciones síncronas `test_*` sin argumentos con `assert` de Python. Este pequeño ejecutor no incluye fixtures ni plugins de pytest. La kata fija la función pública `add(numbers)`. El diseño interno queda a tu criterio.
-
-El taller contrasta la suite con una referencia y con una variante defectuosa por cada familia de entradas revelada. Para la primera variante, una cadena vacía produce 1 en vez de 0. Si tu test sigue pasando, falta una comprobación. Si falla con la referencia, merece la pena revisar la expectativa. También se comprueban ejemplos acumulativos para detectar regresiones y sugerir contraejemplos. Es una muestra finita de comportamientos. Las pruebas deben utilizar el contrato público y evitar depender de detalles internos o efectos secundarios.
-
-### Ejercicios de refactorización
-
-En **Katas → Refactorización · SOLID** se conservan los tres ejercicios originales con sus propias soluciones, pruebas de diseño y borradores. El logotipo de Téchne vuelve a la portada.
-
-
-| Ejercicio | Comportamiento que se conserva | Prueba de diseño |
-| --- | --- | --- |
-| SRP · La factura que lo hace todo | Subtotal, IVA y registro de la factura | Sustituye la impresora y el almacén |
-| OCP · Descuentos extensibles | Precios normales y premium | Inyecta un cliente con otra política |
-| DIP · Un notificador acoplado | Confirmación por correo | Inyecta un buzón y comprueba la llamada y su resultado |
-
-Pulsa **Ejecutar** o usa **Ctrl + Enter** o **⌘ + Enter**. Los enlaces de línea en los resultados llevan al editor. La pestaña **Solución** muestra la referencia sin sobrescribir el borrador. Puedes arrastrar los separadores en escritorio, moverlos con las flechas o hacer doble clic para recuperar su tamaño inicial.
-
-Se guardan en `localStorage` el idioma, el ejercicio actual, los borradores y los ejercicios superados. **Restablecer** recupera el código inicial y conserva los logros. El progreso es local al navegador y al origen del sitio. Si se borra el almacenamiento del sitio se pierde el progreso.
-
-## Publicar en GitHub Pages
-
-1. Sube el contenido del repositorio a la rama `main`, incluidos `vendor/` y el archivo oculto `.nojekyll`. Este último permite servir los paquetes de Python con sus archivos `__init__.py`.
-2. En **Settings → Pages → Build and deployment**, elige **Deploy from a branch**.
-3. Selecciona **main** y **/(root)**. Pulsa **Save** y espera a que termine el despliegue. Consulta la [guía de publicación de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-4. Abre la URL que muestra Pages. Prueba el primer ciclo de String Calculator. En el menú de katas abre los ejercicios de refactorización y verifica que la factura original muestra **Funcionalidad · Correcto** y **Diseño · Revisar**.
-
-Las rutas propias son relativas al documento o al módulo que las utiliza. Playwright prueba el sitio bajo `/techne/`. El flujo de GitHub Actions en este repositorio comprueba los cambios en cada push y PR. La publicación se configura por separado.
-
-## Pruebas
-
-Para el núcleo usa Python 3.12 o 3.13 en un entorno virtual.
-
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
-python -m pytest -q
-```
-
-Para las pruebas de navegador usa Node 22 o posterior y Python 3 en el PATH.
-
-```sh
-npm ci
-npx playwright install chromium
-npm test
-```
-
-Playwright inicia y cierra su servidor en `127.0.0.1:8272`. Bloquea el CDN para verificar que la copia local basta para resolver los ejercicios. También comprueba los borradores, el cambio de idioma, las rutas bajo un subdirectorio, los errores de sintaxis y la recuperación tras un bucle infinito.
-
-## Cómo se evalúa una entrega
-
-1. `src/kata/` gestiona el catálogo progresivo, los dos editores, los turnos y el historial de versiones. En la vista de refactorización, `src/exercises/repository.js` carga el catálogo y los archivos del ejercicio. La interfaz en `src/ui/` recoge el código y `src/storage/` persiste el progreso.
-2. `src/runtime/executor.js` gestiona el Web Worker y controla el tiempo desde el hilo principal. La inicialización queda fuera del límite de ejecución. El límite se configura en `src/config.js` y por defecto es de 5 segundos.
-3. `src/runtime/pyodide.js` instala los mismos archivos de `core/` que usa pytest en el sistema de archivos virtual de Pyodide. Se usa Pyodide 0.27.7 desde jsDelivr. Si la carga falla o tarda más de 12 segundos se crea otro worker con la copia local. Para evitar incluso la petición al CDN deja solo la URL local en `runtimeSources`.
-4. El worker selecciona el motor según el tipo de práctica. La kata usa `core/kata.py` y el contrato de su carpeta. En refactorización, `core/evaluator.py` analiza el AST, compila el código y llama a `core/runner.py`. Las funciones `test_*` miden funcionalidad. Las funciones `design_*` y las reglas de `core/rules/` miden diseño. El resultado contiene datos serializables, líneas y mensajes. La aplicación no envía las entregas a un evaluador externo.
-5. Cada ejecución termina su worker y prepara un intérprete limpio para la siguiente. Esto evita que los cambios en módulos del alumno contaminen otra ejecución, a costa de una nueva inicialización.
-
-## Límites del prototipo
-
-- Las reglas AST son heurísticas. SRP cuenta métodos públicos declarados directamente, incluidos los asíncronos. OCP busca decisiones por tipos y algunos discriminadores habituales. DIP espera una asignación directa a un atributo de instancia y una abstracción local que derive de ABC o Protocol. Una implementación equivalente con alias, decoradores o metaprogramación podría recibir un diagnóstico incorrecto.
-- La complejidad empieza en 1 y suma bifurcaciones, bucles, ramas de cortocircuito, manejadores de excepciones, comprensiones y casos de `match` no triviales. Las funciones anidadas se evalúan por separado. Es la métrica del taller y puede diferir de otras herramientas.
-- Los ejercicios y las referencias son públicos. Las comprobaciones de comportamiento verifican casos concretos. Los tiempos pueden variar y el código del alumno puede introducir aleatoriedad.
-- El worker aísla la ejecución del hilo de la interfaz. No constituye una barrera de seguridad contra código hostil ni impone una cuota de memoria. La salida capturada se limita a 4096 caracteres. Revisa las contribuciones antes de ejecutar sus archivos Python en local.
-- El prototipo incluye el intérprete y su biblioteca estándar. No instala paquetes de terceros para resolver ejercicios. La copia de respaldo permite prescindir del CDN mientras el servidor estático siga accesible.
-
-## Contribuir y mantener dependencias
-
-Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para añadir un ejercicio mediante PR. Para actualizar las dependencias distribuidas, actualiza las versiones fijadas en npm y ejecuta `npm run vendor`. Este comando empaqueta CodeMirror como un único módulo ES para el navegador y copia fuentes y runtime. Revisa los avisos de licencia de `vendor/`, sincroniza la versión del CDN y vuelve a ejecutar las dos suites. No se necesita este paso para editar ejercicios ni para desplegar.
+En la pull request, explica qué decisión de diseño quieres que practique la pareja y qué pregunta llevarías a la retrospectiva. Incluye un ejemplo del comportamiento que detectan los tests.

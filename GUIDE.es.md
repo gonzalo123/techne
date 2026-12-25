@@ -2,7 +2,7 @@
 
 Taller de TDD y diseño emergente para practicar sin IA, a solas o en un Katayuno. En español e inglés. Todo se ejecuta en el navegador.
 
-[Manifiesto](docs/MANIFIESTO.md) · [Guía para facilitar un Katayuno](docs/KATAYUNO.md) · [Añadir una kata](CONTRIBUTING.md)
+[Abrir el taller](https://gonzalo123.github.io/techne/) · [Ver la demo](https://gonzalo123.github.io/techne/demo.html) · [Manifiesto](docs/MANIFIESTO.md) · [Guía para facilitar un Katayuno](docs/KATAYUNO.md) · [Añadir una kata](CONTRIBUTING.md)
 
 ![Inicio de Téchne con el catálogo de ejercicios](docs/home.png)
 

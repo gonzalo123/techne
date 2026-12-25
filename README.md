@@ -1,5 +1,7 @@
 # Téchne · What Do We Practise When AI Can Write the Tests?
 
+[**Open the workshop**](https://gonzalo123.github.io/techne/) · [Watch the demo](https://gonzalo123.github.io/techne/demo.html) · [Guía en español](GUIDE.es.md)
+
 I've written a calculator in Python. Let's see how much two plus two is.
 
 ![The Python console returns 10 for 1,2,3,4 and 2 for 2,2](docs/string-calculator-console.png)
@@ -83,7 +85,7 @@ def test_many():
 
 Will it fail?
 
-This is where I want to stop the [demo](src/demo/story.js) on Saturday and ask people to vote. With the first implementation Python complains that there are too many values to unpack. With the second one the test passes the first time we run it.
+This is where I want to stop the [demo](https://gonzalo123.github.io/techne/demo.html) on Saturday and ask people to vote. With the first implementation Python complains that there are too many values to unpack. With the second one the test passes the first time we run it.
 
 If you show me the final version of `add`, I'd probably tell you I used `sum` because I wanted to add an arbitrary number of integers. If we open **History** we can see what I was doing when I introduced `sum`. I wanted to get rid of an `if`.
 
@@ -143,13 +145,15 @@ Four out of five. I remove the two curly brackets and run the tests again. Five 
 
 ## How can I try it?
 
-From the root of this repository run a static HTTP server.
+Open [String Calculator](https://gonzalo123.github.io/techne/kata.html?kata=string-calculator) and click **EN** for English. To reproduce the first screenshot, try the implementation with the curly brackets, open **Python console**, click **Load code** and type `add("2,2")`.
+
+If you'd like to run it locally, start a static HTTP server from the root of this repository.
 
 ```sh
 python3 -m http.server 8273 --bind 127.0.0.1
 ```
 
-Open [Téchne](http://127.0.0.1:8273/) and click **EN** for English. You can [play the demo](http://127.0.0.1:8273/demo.html) or [start String Calculator](http://127.0.0.1:8273/kata.html?kata=string-calculator) with your own tests. To reproduce the first screenshot, open **Python console**, click **Load code** and try `add("2,2")` with the curly brackets in place.
+Then open [the local workshop](http://127.0.0.1:8273/).
 
 The Python process I started from the command line only serves files. The calculator and the tests run in the browser with Pyodide. I use a separate [Web Worker](src/runtime/executor.js) for the console so I can keep my variables there and still run the tests in a fresh interpreter.
 
